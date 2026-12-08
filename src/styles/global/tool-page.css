@@ -22,11 +22,11 @@
    `.chip--success` tint is a 12% wash that disappears on the category fills.
    Scoped to the two access wrappers, never on `.chip--success` itself; the
    ink stays the shared `--color-success-ink`, only the fill and edge deepen,
-   plus a check mark. */
+   plus a check mark. 16%: at 24% the ink read 3.68:1 on the fill. */
 :is(.tool-access, .tool-facts) .chip--success {
   font-weight: 700;
   border-color: var(--color-success);
-  background: color-mix(in srgb, var(--color-success) 24%, var(--color-surface, transparent));
+  background: color-mix(in srgb, var(--color-success) 16%, var(--color-surface, transparent));
 }
 :is(.tool-access, .tool-facts) .chip--success::before {
   content: "\2713" / "";

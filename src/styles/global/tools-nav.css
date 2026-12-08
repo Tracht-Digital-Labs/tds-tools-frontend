@@ -9,9 +9,10 @@
 }
 /* A brand-tinted ground instead of plain paper. `--color-primary` flips
    with the theme, so one mix serves both; <html> carries it too so an
-   overscroll never flashes paper. */
+   overscroll never flashes paper. 4%, not the first 14%: muted text and the
+   access chips fell to 3.7–3.8:1 on the stronger tint (axe, WCAG 1.4.3). */
 html[data-surface="blog"] {
-  --tools-ground: color-mix(in srgb, var(--color-primary) 14%, var(--color-paper));
+  --tools-ground: color-mix(in srgb, var(--color-primary) 4%, var(--color-paper));
   background-color: var(--tools-ground);
 }
 html[data-surface="blog"] body {

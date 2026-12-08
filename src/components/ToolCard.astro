@@ -45,7 +45,7 @@ const access = t(lang).access;
 <a href={`${base}/tools/${tool.slug}`} class="tool-card" data-category={tool.category} data-track={`tool-${tool.slug}`}>
   <img class="tool-card__photo" src={editorialSrc(categoryArtwork[tool.category],480)} srcset={imageHints(editorialSrc(categoryArtwork[tool.category]), lang)?.srcSet ?? editorialSrcset(categoryArtwork[tool.category])} sizes="(min-width: 64rem) 320px, (min-width: 40rem) 50vw, 100vw" width="480" height="320" alt="" loading="lazy" decoding="async" />
   <span class="tool-card__eyebrow"><span class="tool-cat-swatch" aria-hidden="true"></span>{category}</span>
-  <span class="tool-card__title">
+  <h2 class="tool-card__title">
     <span class="tool-card__icon">
       <Icon name={tool.icon} class="h-5 w-5 text-[color:var(--color-accent)]" />
     </span>
@@ -53,7 +53,7 @@ const access = t(lang).access;
     <span class="tool-card__arrow" aria-hidden="true">
       <Icon name="arrow-right" class="h-4 w-4" />
     </span>
-  </span>
+  </h2>
   <p class="tool-card__desc">{copy.description}</p>
   <span class="tool-access mt-auto flex flex-wrap gap-1.5 pt-1">
     {tool.isPremium

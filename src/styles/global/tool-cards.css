@@ -22,7 +22,9 @@
 .tool-card:focus-within {
   background: var(--tds-flat-hover);
 }
+/* An <h2> since the catalog had no headings to jump between tools by. */
 .tool-card__title {
+  margin: 0;
   font-family: var(--font-display);
   font-weight: var(--tds-weight-display-tight);
   letter-spacing: var(--tds-tracking-display-tight);

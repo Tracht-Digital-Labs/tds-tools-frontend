@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { runtimeSetting } from "@tracht-digital-labs/tds-shared/api";
+import { Alert } from "@tracht-digital-labs/tds-shared/alert";
 import { signupUrl } from "~/lib/premiumClient";
 
 interface Props {
@@ -217,7 +218,7 @@ export default function ToolGate({ toolId, isPremium, unlock = null, bodySelecto
   const box = "tds-card p-6 text-center";
 
   if (state === "checking") {
-    return <div className={box}><p className="text-[color:var(--color-muted)]">{t.checking}</p></div>;
+    return <div className={box}><p className="text-[color:var(--color-muted)]" role="status">{t.checking}</p></div>;
   }
 
   if (state === "login") {
@@ -249,7 +250,7 @@ export default function ToolGate({ toolId, isPremium, unlock = null, bodySelecto
             ? t.monthly(unlock.name, (unlock.priceCents / 100).toLocaleString(t.locale, { style: "currency", currency: unlock.currency }))
             : t.notBookable}
         </p>
-        {error && <p className="tds-alert tds-alert--danger mb-3">{error}</p>}
+        <Alert className="mb-3">{error}</Alert>
         <div className="tds-toolbar justify-center">
           {unlock && (
             <button type="button" className="btn btn-primary" onClick={buy} disabled={busy}>

@@ -17,7 +17,8 @@
     "test:run": "vitest run",
     "ocr:fetch-lang": "node scripts/fetch-ocr-lang.mjs",
     "postbuild": "node node_modules/@tracht-digital-labs/tds-shared/scripts/pack-release.mjs",
-    "start": "node app.cjs"
+    "start": "node app.cjs",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.10",

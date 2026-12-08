@@ -94,3 +94,11 @@ Rendered at build time: `/og/default.png` and `/og/tools/<slug>.png` (one per en
   `public/llms.txt`; it would shadow the route.
 - `npm run audit:geo -- <url>` runs tds-shared's geo audit (`tds-geo-audit`) with `scripts/geo-audit.profile.mjs`;
   `src/lib/geoAudit.test.ts` checks the profile against robots.txt.
+
+
+## IndexNow
+
+`npm run indexnow` tells Bing and the other IndexNow engines which URLs changed; Bing also feeds Copilot and ChatGPT
+search. It walks the live `sitemap-index.xml` into every child sitemap. Key: the one `public/<32 hex>.txt` that contains
+its own name (public by design; a test holds that there is exactly one). Manual on purpose, never in build or release:
+run it after a deploy, `-- --dry-run` first.

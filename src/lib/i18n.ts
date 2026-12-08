@@ -129,7 +129,7 @@ export const copy = {
      * still fit inside the ~160 characters a SERP renders.
      */
     description:
-      "Bilder komprimieren, QR-Codes erstellen, UTM-Links, PDF und Texterkennung im Browser, vieles kostenlos, ohne Anmeldung. Von TDS aus Schwarzenbek bei Hamburg.",
+      "Bilder komprimieren, QR-Codes erstellen, UTM-Links, PDF und Texterkennung im Browser, vieles kostenlos, ohne Anmeldung. Von TDS mit Sitz in Schwarzenbek.",
     heroHeadlineLead: "Digitale",
     heroHeadlineAccent: "Werkzeuge",
     heroHeadlineTail: "direkt im Browser.",

@@ -74,6 +74,27 @@ jobs:
         # nothing cannot hold a freeze.
         run: npm run test:run
 
+      - name: Accessibility audit
+        # axe-core (tds-a11y-audit from tds-shared) at WCAG 2.2 AA, light and
+        # dark, desktop and phone width, with reduced motion. Runs against the
+        # DEV server in demo mode with a dead API: CI never reads production
+        # content, and the markup under test is the same. Automated checking
+        # reaches about a third of WCAG; a green run is not a conformance claim.
+        env:
+          PUBLIC_DEMO_MODE: 'true'
+          PUBLIC_API_URL: 'http://127.0.0.1:9'
+        run: |
+          npx astro dev --port 4321 &
+          for i in $(seq 1 60); do
+            if curl -sf -o /dev/null http://localhost:4321/; then break; fi
+            sleep 1
+          done
+          curl -sf -o /dev/null http://localhost:4321/ || {
+            echo "::error title=Dev server never came up::the accessibility audit had nothing to audit"
+            exit 1
+          }
+          npm run audit:a11y -- http://localhost:4321 / /en/ /tools/anfahrtskosten-rechner /tools/barrierefreiheitserklaerung-generator /tools/bild-komprimieren /tools/bilder-zu-pdf /tools/datenschutzerklaerung-generator /tools/designsystem-studio /tools/etiketten-drucken /tools/impressum-generator /tools/json-formatter /tools/ki-kennzeichnung-bilder /tools/kontrast-checker /tools/passwort-generator /tools/pdf-komprimieren /tools/pdf-wasserzeichen /tools/pdf-werkzeuge /tools/pdf-zu-bildern /tools/qr-code-generator /tools/stundenzettel /tools/texterkennung /tools/utm-link-generator /tools/visitenkarten-designer --widths 1280,390
+
       - name: Configure demo mode
         if: ${{ inputs.publish_branch != '' }}
         run: echo "PUBLIC_DEMO_MODE=${{ inputs.demo_mode }}" >> "$GITHUB_ENV"

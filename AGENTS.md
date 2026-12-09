@@ -17,6 +17,7 @@ npm run lint:primitives         # fails on a control without a shared class
 npm run build                   # prebuild syncs OCR assets; postbuild assembles release/
 npm run og:smoke                # after any OG renderer change
 npm run audit:geo -- <url>
+npm run audit:a11y -- <url> <paths> [--widths 1280,390]  # axe WCAG 2.2 AA, light + dark; CI gate
 ```
 
 ## Hard rules

@@ -72,6 +72,7 @@ export interface SiteCopy {
   footerContact: string;
   footerImprint: string;
   footerPrivacy: string;
+  footerAccessibility: string;
   footerAdConsent: string;
   footerTagline: string;
   /**
@@ -172,6 +173,7 @@ export const copy = {
     footerContact: "Kontakt",
     footerImprint: "Impressum",
     footerPrivacy: "Datenschutz",
+    footerAccessibility: "Barrierefreiheit",
     footerAdConsent: "Werbe-Einwilligung ändern",
     footerTagline: "Digitalisierung für Unternehmen",
     access: {
@@ -271,6 +273,7 @@ export const copy = {
     footerContact: "Contact",
     footerImprint: "Imprint",
     footerPrivacy: "Privacy",
+    footerAccessibility: "Accessibility",
     footerAdConsent: "Change ad consent",
     footerTagline: "Digitalisation for businesses",
     access: {

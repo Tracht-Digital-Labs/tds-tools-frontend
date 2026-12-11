@@ -63,6 +63,7 @@ export const links = {
   portal: "https://app.tracht-digital.de",
   impressum: LEGAL_LINKS.imprint,
   datenschutz: LEGAL_LINKS.privacy,
+  barrierefreiheit: LEGAL_LINKS.accessibility,
 } as const;
 
 /** German labels for the tool categories (catalog section headings). */

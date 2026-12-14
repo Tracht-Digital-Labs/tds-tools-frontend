@@ -67,8 +67,9 @@ export const seoConfig = {
   /** Public social URLs — surface in JSON-LD `sameAs`. */
   socials: {
     linkedin: "https://www.linkedin.com/in/julian-tracht/",
+    xing: "https://www.xing.com/profile/Julian_Tracht073797",
     github: "https://github.com/Tracht-Digital-Labs",
-  } as { linkedin?: string; github?: string },
+  } as { linkedin?: string; xing?: string; github?: string },
   /**
    * Default OG card, generated at build time by `src/pages/og/default.png.ts`.
    *

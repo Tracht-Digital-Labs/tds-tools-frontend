@@ -119,6 +119,11 @@ export interface SiteCopy {
     more: string;
     minutes: (n: number) => string;
   };
+  /** The maker sentence and the service link under every tool (#2). */
+  offer: {
+    maker: string;
+    related: string;
+  };
 }
 
 export const copy = {
@@ -226,6 +231,10 @@ export const copy = {
       more: "Mehr Anleitungen und Hintergründe im Ratgeber",
       minutes: (n: number) => `${n} Min. Lesezeit`,
     },
+    offer: {
+      maker: "Diese Werkzeuge baut Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg.",
+      related: "Passend dazu:",
+    },
   },
   en: {
     tagline: "Digital tools for business, much of it free",
@@ -325,6 +334,10 @@ export const copy = {
       read: "Read the full article in the Ratgeber",
       more: "More guides and background in the Ratgeber",
       minutes: (n: number) => `${n} min read`,
+    },
+    offer: {
+      maker: "These tools are built by Tracht Digital Solutions, based in Schwarzenbek near Hamburg.",
+      related: "Related:",
     },
   },
 } satisfies Record<Lang, SiteCopy>;

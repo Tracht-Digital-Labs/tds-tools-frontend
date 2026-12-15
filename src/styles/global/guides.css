@@ -75,3 +75,11 @@
   font-weight: 600;
   color: var(--color-primary);
 }
+
+/* ---- Maker sentence and service link (2026-12-15, #2) ---- */
+.tool-offer {
+  margin: 1.5rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-ink);
+}

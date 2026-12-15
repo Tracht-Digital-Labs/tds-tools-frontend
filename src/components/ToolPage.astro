@@ -14,6 +14,7 @@ import Icon from "~/components/Icon.astro";
 import ToolBody from "~/components/ToolBody.astro";
 import ToolGuide from "~/components/ToolGuide.astro";
 import ToolRatgeber from "~/components/ToolRatgeber.astro";
+import ToolOffer from "~/components/ToolOffer.astro";
 import { cheapestTierFor, premiumOffer, tierCopy } from "~/lib/premium";
 import RelatedTools from "~/components/RelatedTools.astro";
 import { components } from "virtual:tools-components";
@@ -252,6 +253,7 @@ const jsonLd = asGraph(
         )}
 
         <ToolRatgeber slug={tool.blogSlug} lang={lang} />
+        <ToolOffer slug={tool.slug} lang={lang} />
       </div>
 
       <div class="tool-aside">

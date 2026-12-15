@@ -1,0 +1,29 @@
+---
+/**
+ * Who builds these tools and the service that fits this one (2026-12-15, #2):
+ * below the tool and its Ratgeber, before the footer. The mapping is
+ * `lib/toolOffers.ts`; a tool without an entry shows the sentence alone.
+ */
+import { t } from "~/lib/i18n";
+import { toolOffer } from "~/lib/toolOffers";
+import type { Lang } from "~/lib/seo";
+
+interface Props {
+  slug: string;
+  lang: Lang;
+}
+
+const { slug, lang } = Astro.props;
+const o = t(lang).offer;
+const offer = toolOffer(slug, lang);
+---
+
+<p class="tool-offer">
+  {o.maker}
+  {offer && (
+    <>
+      {" "}{o.related}{" "}
+      <a class="link-underline" href={offer.href} data-track="tool-offer">{offer.label}</a>
+    </>
+  )}
+</p>

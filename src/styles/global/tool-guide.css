@@ -8,3 +8,11 @@
 .tool-related {
   margin-top: 3.5rem;
 }
+
+/* Related tools: one row of cards that fills the width (auto-fit, not
+   auto-fill, so four cards never leave empty tracks beside them). */
+.tool-related__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}

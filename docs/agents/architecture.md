@@ -8,8 +8,10 @@
   gate). **No `getStaticPaths()`** (illegal on an on-demand route): both language routes resolve the tool
   through `~/lib/toolRoute` and answer 404 themselves, so a tool switched off by the admin stops existing
   instead of rendering an indexable empty page.
-- **`layout: "wide"`** (contract ≥ 1.2.0): `ToolPage` renders `ToolBody` (gate + tool card)
-  above the two columns instead of inside the main one; guide and related tools follow below.
+- **Tool page zones** (2026-12-15, `styles/global/tool-columns.css`): the tool with the guide's steps in
+  short beside it from 80rem (`ToolQuickSteps`), the guide in two columns, the Ratgeber band of article
+  cards, the related tools as a full-width row, then the maker sentence. One column below 80rem, same order.
+- **`layout: "wide"`** (contract ≥ 1.2.0): the tool takes the whole first row, without the steps beside it.
 - **A page template exists once:** `components/CatalogPage.astro` and `components/ToolPage.astro`; the route
   files under `pages/` are a few lines each.
 - `lang` reaches tool islands through the pack shells (`<Tool lang={lang} />` → `tools/*.astro` → island).
@@ -98,11 +100,13 @@ consent mode. Labels are a neutral "Anzeige".
 Header nav and footer link *Blog* and *Startseite*; URLs live once in `lib/site.ts` as `links`.
 `lib/surface.test.ts` asserts both links in both components.
 
-## Ratgeber article per tool (since 2026-10-24)
+## Ratgeber articles per tool (cards since 2026-12-15)
 
 `tools_config.blog_slug` (panel: Tool-Verwaltung) arrives as `blogSlug` on `ResolvedTool`.
-`ToolRatgeber.astro` on every tool page: the article from `GET /content/blog/{slug}?lang=` when the
-blog CMS serves it (rendered with tds-shared `renderMarkdown`, `data-nosnippet`, linked to the blog),
-otherwise a link to it, and without a slug a link to the Ratgeber. One slug serves both languages: `/en/` shows the English version; when the CMS has none (404) the link goes to the English Ratgeber, never to a dead article URL. **Read without the site key**
+`ToolRatgeber.astro` on every tool page shows up to three article cards (title, excerpt, category,
+reading time, link to the blog; no body copied): the assigned article first, then the newest in the
+Ratgeber categories that fit the tool's category (`TOPICS` in `lib/ratgeber.ts`), then the newest.
+The list is `GET /content/blog?lang=&limit=50`; an assigned article outside it is read from
+`/content/blog/{slug}`. Without the blog CMS the band keeps only its link to the Ratgeber. **Read without the site key**
 (`lib/publicFetch.ts`): the CMS picks the blog from the key, and this site's tools key has no blog
 binding, so with it every article answers "no blog". A 404 is remembered as "no article".

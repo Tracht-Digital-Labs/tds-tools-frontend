@@ -15,6 +15,7 @@ import ToolBody from "~/components/ToolBody.astro";
 import ToolGuide from "~/components/ToolGuide.astro";
 import ToolRatgeber from "~/components/ToolRatgeber.astro";
 import ToolOffer from "~/components/ToolOffer.astro";
+import ToolQuickSteps from "~/components/ToolQuickSteps.astro";
 import { cheapestTierFor, premiumOffer, tierCopy } from "~/lib/premium";
 import RelatedTools from "~/components/RelatedTools.astro";
 import { components } from "virtual:tools-components";
@@ -223,50 +224,45 @@ const jsonLd = asGraph(
       </ul>
     </div>
 
-    {/* Two columns from 80rem (global.css, "Tool page columns"): the tool and
-        its guide in the main one, the related tools
-        beside them. One column below that, in this same source order. */}
-    {/* A workspace tool (`layout: "wide"`) gets the full content width; the
-        guide and the related tools follow in the usual two columns. */}
-    {wide && (
-      <div class="tool-wide">
+    {/* The page across its full width (2026-12-15, asked for):
+        1. the tool, with the guide's steps in short beside it from 80rem
+           (a `layout: "wide"` workspace takes the whole row instead);
+        2. the guide in two columns (`ToolGuide`);
+        3. the Ratgeber as a band of article cards;
+        4. the related tools as a row of cards;
+        5. who builds the tools and the service that fits.
+        Below 80rem it is one column in this same order, which is also the
+        reading and tab order at every width. */}
+    <div class={wide || !guide ? "tool-wide" : "tool-top"}>
+      <div class="tool-top__main">
         <ToolBody tool={tool} Tool={Tool} gated={gated} lang={lang} unlock={unlock} />
+        {showAds && <AdSlot client={ads.publisherId} slot={ads.slotTool} lang={lang} />}
       </div>
+      {!wide && guide && <ToolQuickSteps guide={guide} lang={lang} />}
+    </div>
+
+    {/* The guide sits BELOW the tool, never above it: someone who searched
+        for "qr code generator" came to use one, and a wall of prose between
+        the heading and the input is the pattern that made recipe sites a
+        punchline. */}
+    {guide && (
+      <ToolGuide guide={guide} toolName={copy.name} lang={lang} updatedAt={guideUpdatedAt(tool.slug)}>
+        <img slot="figure" class="tool-guide__photo" src={editorialSrc(categoryArtwork[tool.category])} srcset={imageHints(editorialSrc(categoryArtwork[tool.category]), lang)?.srcSet ?? editorialSrcset(categoryArtwork[tool.category])} sizes="(min-width: 80rem) 45vw, 100vw" width="960" height="640" alt={imageHints(editorialSrc(categoryArtwork[tool.category]), lang)?.alt ?? ""} loading="lazy" decoding="async" />
+      </ToolGuide>
     )}
 
-    <div class="tool-layout">
-      <div class="tool-main">
-        {!wide && <ToolBody tool={tool} Tool={Tool} gated={gated} lang={lang} unlock={unlock} />}
+    <ToolRatgeber slug={tool.blogSlug} lang={lang} category={tool.category} />
 
-        {showAds && <AdSlot client={ads.publisherId} slot={ads.slotTool} lang={lang} />}
+    {guide && (
+      <RelatedTools
+        slugs={guide.related}
+        all={allTools}
+        current={tool.slug}
+        lang={lang}
+        base={base}
+      />
+    )}
 
-        {/* The guide sits BELOW the tool, never above it: someone who searched
-            for "qr code generator" came to use one, and a wall of prose between
-            the heading and the input is the pattern that made recipe sites a
-            punchline. It is still on the page, in the DOM, ahead of the footer —
-            which is all the crawler needs. */}
-        {guide && (
-          <>
-            <img class="tool-guide__photo" src={editorialSrc(categoryArtwork[tool.category])} srcset={imageHints(editorialSrc(categoryArtwork[tool.category]), lang)?.srcSet ?? editorialSrcset(categoryArtwork[tool.category])} sizes="(min-width: 80rem) 65vw, 100vw" width="960" height="640" alt={imageHints(editorialSrc(categoryArtwork[tool.category]), lang)?.alt ?? ""} loading="lazy" decoding="async" />
-            <ToolGuide guide={guide} toolName={copy.name} lang={lang} updatedAt={guideUpdatedAt(tool.slug)} />
-          </>
-        )}
-
-        <ToolRatgeber slug={tool.blogSlug} lang={lang} />
-        <ToolOffer slug={tool.slug} lang={lang} />
-      </div>
-
-      <div class="tool-aside">
-        {guide && (
-          <RelatedTools
-            slugs={guide.related}
-            all={allTools}
-            current={tool.slug}
-            lang={lang}
-            base={base}
-          />
-        )}
-      </div>
-    </div>
+    <ToolOffer slug={tool.slug} lang={lang} />
   </div>
 </Layout>

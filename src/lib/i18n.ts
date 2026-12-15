@@ -61,6 +61,9 @@ export interface SiteCopy {
   guidePrivacy: string;
   guideFaq: string;
   relatedHeading: string;
+  /** The guide's steps in short, beside the tool (`ToolQuickSteps`). */
+  quickSteps: string;
+  quickStepsMore: string;
   breadcrumbAll: string;
   footerBlurb: string;
   footerGroupBrand: string;
@@ -166,6 +169,8 @@ export const copy = {
     guidePrivacy: "Was mit den Daten passiert",
     guideFaq: "Häufige Fragen",
     relatedHeading: "Passt dazu",
+    quickSteps: "So funktioniert es",
+    quickStepsMore: "Ausführliche Anleitung",
     breadcrumbAll: "Alle Tools",
     footerBlurb:
       "Digitale Werkzeuge direkt im Browser, ohne Installation, vieles davon kostenlos und ohne Anmeldung.",
@@ -227,7 +232,7 @@ export const copy = {
     },
     ratgeber: {
       heading: "Aus dem Ratgeber",
-      read: "Ganzen Artikel im Ratgeber lesen",
+      read: "Artikel lesen",
       more: "Mehr Anleitungen und Hintergründe im Ratgeber",
       minutes: (n: number) => `${n} Min. Lesezeit`,
     },
@@ -270,6 +275,8 @@ export const copy = {
     guidePrivacy: "What happens to your data",
     guideFaq: "Frequently asked questions",
     relatedHeading: "Related tools",
+    quickSteps: "How it works",
+    quickStepsMore: "Full guide",
     breadcrumbAll: "All tools",
     footerBlurb:
       "Digital tools right in your browser, nothing to install, much of it free and without a sign-up.",
@@ -331,7 +338,7 @@ export const copy = {
     },
     ratgeber: {
       heading: "From the Ratgeber",
-      read: "Read the full article in the Ratgeber",
+      read: "Read article",
       more: "More guides and background in the Ratgeber",
       minutes: (n: number) => `${n} min read`,
     },

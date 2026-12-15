@@ -13,6 +13,7 @@ import { memoisedOr } from "./contentFetch";
 import { PublicHttpError, readPublicJson } from "./publicFetch";
 import { links } from "./site";
 import type { Lang } from "./seo";
+import type { ToolCategory } from "@tracht-digital-labs/tds-tools-contract";
 
 export interface RatgeberArticle {
   slug: string;
@@ -75,12 +76,102 @@ export function ratgeberArticle(slug: string | null, lang: Lang): Promise<Ratgeb
   );
 }
 
+/** One article as a card on the tool page (2026-12-15). */
+export interface RatgeberCard {
+  slug: string;
+  title: string;
+  excerpt: string;
+  url: string;
+  category: string;
+  readingMinutes: number | null;
+}
+
+interface ListedPost {
+  slug?: unknown;
+  title?: unknown;
+  excerpt?: unknown;
+  category?: unknown;
+  tags?: unknown;
+  readingMinutes?: unknown;
+  publishedAt?: unknown;
+}
+
+/** A listed post the card can use, with its tags for matching. */
+export interface ListedArticle extends RatgeberCard {
+  tags: string[];
+  publishedAt: string;
+}
+
+/** Normalise the public list; drops entries without a slug or a title. */
+export function parseList(data: { posts?: ListedPost[] }, lang: Lang): ListedArticle[] {
+  return (data.posts ?? []).flatMap((p) => {
+    if (typeof p.slug !== "string" || !SLUG.test(p.slug) || typeof p.title !== "string" || p.title.trim() === "") return [];
+    return [
+      {
+        slug: p.slug,
+        title: p.title.trim(),
+        excerpt: typeof p.excerpt === "string" ? p.excerpt.trim() : "",
+        url: ratgeberUrl(p.slug, lang),
+        category: typeof p.category === "string" ? p.category : "",
+        readingMinutes: typeof p.readingMinutes === "number" ? p.readingMinutes : null,
+        tags: typeof p.tags === "string" ? p.tags.split(",").map((t) => t.trim().toLowerCase()).filter(Boolean) : [],
+        publishedAt: typeof p.publishedAt === "string" ? p.publishedAt : "",
+      },
+    ];
+  });
+}
+
+/** The newest published articles in this language (`/content/blog`, no site key). */
+export function ratgeberList(lang: Lang): Promise<ListedArticle[]> {
+  if (DEMO_MODE) return Promise.resolve([]);
+  return memoisedOr(
+    `tools:ratgeber-list:${lang}`,
+    async () => parseList(await readPublicJson<{ posts?: ListedPost[] }>(`${apiBase()}/content/blog?lang=${lang}&limit=50`), lang),
+    () => [],
+    "Ratgeber article list",
+  );
+}
+
 /**
- * Where the tool page links. An article missing in this language (e.g. only
- * German, on an English page) would be a dead link on the blog, so the link
- * goes to the Ratgeber in this language instead.
+ * The Ratgeber categories that fit each tool category, in order of fit
+ * (2026-12-15). Tool keywords and blog tags rarely share a word, so the
+ * match runs on categories, which both sides keep deliberately. The names
+ * are the blog's category names per language.
  */
-export function ratgeberLink(slug: string | null, lang: Lang, article: RatgeberArticle | "missing" | null): string {
-  if (article === "missing") return ratgeberUrl(null, lang);
-  return article?.url ?? ratgeberUrl(slug, lang);
+const TOPICS: Record<ToolCategory, Record<Lang, string[]>> = {
+  media: { de: ["Digitalisierung", "Webauftritt"], en: ["Digitalization", "Web presence"] },
+  content: { de: ["Digitalisierung"], en: ["Digitalization"] },
+  compliance: { de: ["Webauftritt", "IT-Sicherheit"], en: ["Web presence", "IT security"] },
+  design: { de: ["Webauftritt", "Konzept"], en: ["Web presence", "Concept"] },
+  developer: { de: ["Werkzeuge"], en: ["Tools"] },
+  security: { de: ["IT-Sicherheit"], en: ["IT security"] },
+  marketing: { de: ["Webauftritt", "Webshop"], en: ["Web presence", "Online shop"] },
+  business: { de: ["Digitalisierung", "Werkzeuge"], en: ["Digitalization", "Tools"] },
+  other: { de: ["Werkzeuge"], en: ["Tools"] },
+};
+
+export function ratgeberTopics(category: ToolCategory, lang: Lang): string[] {
+  return TOPICS[category]?.[lang] ?? [];
+}
+
+/**
+ * The cards under a tool: the article assigned in the panel first, then the
+ * newest in the Ratgeber categories that fit the tool, then the newest
+ * overall, up to `n`.
+ */
+export function pickArticles(
+  list: ListedArticle[],
+  assigned: RatgeberCard | null,
+  topics: readonly string[],
+  n = 3,
+): RatgeberCard[] {
+  const rank = (a: ListedArticle) => {
+    const i = topics.indexOf(a.category);
+    return i === -1 ? topics.length : i;
+  };
+  const rest = list
+    .filter((a) => a.slug !== assigned?.slug)
+    .sort((x, y) => rank(x) - rank(y) || y.publishedAt.localeCompare(x.publishedAt))
+    .map(({ tags: _tags, publishedAt: _published, ...card }) => card);
+  return [...(assigned ? [assigned] : []), ...rest].slice(0, n);
 }

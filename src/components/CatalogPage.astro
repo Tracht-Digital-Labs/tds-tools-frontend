@@ -14,6 +14,7 @@ import { site, categoryOrder } from "~/lib/site";
 import { t, categoryLabels } from "~/lib/i18n";
 import { toolCopyFor } from "~/lib/toolCopy";
 import { localizedPath, type Lang } from "~/lib/seo";
+import { ONLINE_TOOLS, staysOnDevice } from "~/lib/dataFlow";
 import {
   asGraph,
   faqPageSchema,
@@ -59,6 +60,11 @@ const orderedTools = [...tools].sort(
 const orderOf = new Map(orderedTools.map((tool, i) => [tool.id, i]));
 const freeTools = orderedTools.filter((tool) => !tool.isPremium);
 const premiumTools = orderedTools.filter((tool) => tool.isPremium);
+// What happens to files and inputs: the counts and the tools that do send
+// something come from the catalog and `ONLINE_TOOLS`, never from the copy.
+const onlineTools = orderedTools.filter((tool) => !staysOnDevice(tool.slug));
+const onDeviceCount = orderedTools.length - onlineTools.length;
+const hasOcr = orderedTools.some((tool) => tool.slug === "texterkennung");
 const offer = premiumTools.length > 0 ? await premiumOffer() : { tiers: [], currency: "EUR" };
 
 // The filter bar's category chips: only categories that hold a tool, in the
@@ -229,6 +235,31 @@ const jsonLd = asGraph(
         ))}
       </ul>
     </PremiumSection>
+
+    {orderedTools.length > 0 && (
+      <section class="catalog-privacy" aria-labelledby="catalog-privacy-heading">
+        <h2 id="catalog-privacy-heading" class="tool-guide__h3">{s.privacy.heading}</h2>
+        <p>{s.privacy.local(onDeviceCount, orderedTools.length)}</p>
+        <p>{s.privacy.nothingStored}</p>
+        {hasOcr && <p>{s.privacy.ocr}</p>}
+        <p>{s.privacy.check}</p>
+        {onlineTools.length > 0 && (
+          <>
+            <p>{s.privacy.online}</p>
+            <ul>
+              {onlineTools.map((tool) => (
+                <li>
+                  <a href={localizedPath(`/tools/${tool.slug}`, lang)}>{nameOf(tool)}</a>:{" "}
+                  {ONLINE_TOOLS[tool.slug][lang]}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {premiumTools.length > 0 && <p>{s.privacy.account}</p>}
+        {ads.enabled && <p>{s.privacy.ads}</p>}
+      </section>
+    )}
 
     {/* Three short answers to the questions a visitor asks before using any
         tool. Visible text for answer engines on a page that is otherwise

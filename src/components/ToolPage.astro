@@ -24,6 +24,7 @@ import { site } from "~/lib/site";
 import { t } from "~/lib/i18n";
 import { toolCopyFor } from "~/lib/toolCopy";
 import { localizedPath, type Lang } from "~/lib/seo";
+import { staysOnDevice } from "~/lib/dataFlow";
 import {
   asGraph,
   breadcrumbSchema,
@@ -221,6 +222,7 @@ const jsonLd = asGraph(
           {tool.requiresLogin || tool.isPremium ? s.access.login : s.access.noLogin}
         </li>
         <li class="chip chip--neutral">{s.access.browser}</li>
+        {staysOnDevice(tool.slug) && <li class="chip chip--neutral">{s.access.noUpload}</li>}
       </ul>
     </div>
 

@@ -39,6 +39,30 @@
   margin-top: 3.5rem;
 }
 
+/* What happens to files and inputs (2026-12-16): running text at the guide's
+   measure, the exceptions as a plain list. */
+.catalog-privacy {
+  max-width: 68ch;
+  margin-top: 3.5rem;
+}
+.catalog-privacy p,
+.catalog-privacy ul {
+  margin-top: 0.75rem;
+  line-height: 1.6;
+}
+.catalog-privacy ul {
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+.catalog-privacy li + li {
+  margin-top: 0.5rem;
+}
+.catalog-privacy a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 /* The page title in the journal's display voice. `.tds-page__title` (base
    primitives) is the panel's 1.5rem product heading; on the blog surface the
    panel's fluid override in app.css is out of scope, so the tool name would

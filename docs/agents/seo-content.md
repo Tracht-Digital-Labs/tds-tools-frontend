@@ -74,6 +74,16 @@ under the catalogue and each tool was removed on 2026-10-25; `marketing.test.ts`
 - `copy.*.catalogFaq` feeds the visible FAQ under the catalogue, its `FAQPage` node and the "Häufige Fragen"
   section of `/llms.txt`.
 
+## No upload, nothing stored (2026-12-16)
+
+- `lib/dataFlow.ts` `ONLINE_TOOLS` lists the only tools that send anything off the device, each with what
+  is sent and why (DE/EN). Everything else claims "Ohne Upload": the chip on the tool page, the section
+  "Was mit Dateien und Eingaben passiert" under the catalogue (counts from the catalogue), the catalogue FAQ
+  and the Datenschutz block of `/llms.txt`.
+- `dataFlow.test.ts` scans the tool packs for network or storage APIs and fails on a file that belongs to no
+  listed tool. A new tool that calls out must be added there, with its guide's privacy text, before release.
+- The ads sentence renders only while ads are on; keep the claim to tool inputs, never to page visits.
+
 ## OG cards (`src/og/render.ts`)
 
 Rendered at build time: `/og/default.png` and `/og/tools/<slug>.png` (one per enabled tool, from the same

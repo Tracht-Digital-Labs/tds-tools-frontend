@@ -1,0 +1,28 @@
+---
+/**
+ * The guide's steps in short, beside the tool from 80rem (2026-12-15): what to
+ * do with the tool is readable at a glance, without scrolling to the guide.
+ * The step titles are the guide's own (one source); the link jumps to the
+ * full steps. Below 80rem the guide follows the tool directly, so this column
+ * is not shown there.
+ */
+import type { ToolGuide } from "~/lib/guides";
+import { t } from "~/lib/i18n";
+import type { Lang } from "~/lib/seo";
+
+interface Props {
+  guide: ToolGuide;
+  lang: Lang;
+}
+
+const { guide, lang } = Astro.props;
+const s = t(lang);
+---
+
+<aside class="tool-quick" aria-labelledby="tool-quick-heading">
+  <h2 id="tool-quick-heading" class="tool-quick__heading">{s.quickSteps}</h2>
+  <ol class="tool-quick__steps">
+    {guide.steps.map((step) => <li>{step.title}</li>)}
+  </ol>
+  <a class="link-underline tool-quick__more" href="#guide-steps">{s.quickStepsMore} →</a>
+</aside>

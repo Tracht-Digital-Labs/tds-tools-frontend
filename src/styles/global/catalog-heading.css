@@ -1,6 +1,6 @@
 /* ---- Catalog heading ---- */
 .tool-card__photo { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; margin-bottom: .75rem; }
-.tool-guide__photo { display: block; width: 100%; height: auto; max-height: 20rem; aspect-ratio: 2 / 1; object-fit: cover; margin-block: 2rem; }
+.tool-guide__photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; max-height: 24rem; object-fit: cover; margin-block: 2rem 0; }
 
 /* One display heading + a mono tool counter over a 2px accent bar — the flat
    kit's own device — above the single catalog grid. The same mark also opens

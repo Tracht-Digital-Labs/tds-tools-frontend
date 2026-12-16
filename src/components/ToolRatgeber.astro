@@ -1,49 +1,69 @@
 ---
 /**
- * Every tool points at the Ratgeber (2026-10-24):
+ * The Ratgeber under a tool (2026-12-15, redrawn): up to three articles as
+ * cards across the page's full width. The article assigned in the panel comes
+ * first, then the newest in the Ratgeber categories that fit the tool, then the newest
+ * (`pickArticles` in `lib/ratgeber.ts`). Each card links to the article on the
+ * blog, which is the page that should rank for it; nothing of the body is
+ * copied here.
  *
- *  - an assigned article that the blog CMS serves → shown here in full, with
- *    the link to it on the blog;
- *  - an assigned article the CMS does not serve (extension not composed, API
- *    down) → a link to it on the blog;
- *  - an assigned article missing in this language (only German, on /en/) →
- *    a link to the Ratgeber in this language;
- *  - no assignment → a link to the Ratgeber itself.
- *
- * `data-nosnippet` on the shown text: the article's own page on the blog is
- * the one that should rank and be quoted for it, not this copy beside a tool.
+ * Without the blog CMS (or with the API down) the list is empty and the band
+ * keeps only its link to the Ratgeber.
  */
-import { renderMarkdown } from "@tracht-digital-labs/tds-shared/markdown";
 import { t } from "~/lib/i18n";
-import { ratgeberArticle, ratgeberLink } from "~/lib/ratgeber";
+import { pickArticles, ratgeberArticle, ratgeberList, ratgeberTopics, ratgeberUrl, type RatgeberCard } from "~/lib/ratgeber";
+import type { ToolCategory } from "@tracht-digital-labs/tds-tools-contract";
 import type { Lang } from "~/lib/seo";
 
 interface Props {
   slug: string | null;
   lang: Lang;
+  /** The tool's catalog category, matched to Ratgeber categories. */
+  category: ToolCategory;
 }
 
-const { slug, lang } = Astro.props;
+const { slug, lang, category } = Astro.props;
 const r = t(lang).ratgeber;
-const found = await ratgeberArticle(slug, lang);
-const article = found === "missing" ? null : found;
-const url = ratgeberLink(slug, lang, found);
+const list = await ratgeberList(lang);
+let assigned: RatgeberCard | null = null;
+if (slug) {
+  const listed = list.find((a) => a.slug === slug);
+  const found = listed ?? (await ratgeberArticle(slug, lang));
+  if (found && found !== "missing") {
+    assigned = {
+      slug: found.slug,
+      title: found.title,
+      excerpt: found.excerpt,
+      url: found.url,
+      category: "category" in found ? found.category : "",
+      readingMinutes: found.readingMinutes,
+    };
+  }
+}
+const cards = pickArticles(list, assigned, ratgeberTopics(category, lang));
 ---
 
 <section class="tool-ratgeber" aria-labelledby="tool-ratgeber-heading">
-  <p class="tool-ratgeber__eyebrow">
-    {r.heading}{article?.readingMinutes ? ` · ${r.minutes(article.readingMinutes)}` : ""}
-  </p>
-  {article ? (
-    <>
-      <h2 id="tool-ratgeber-heading" class="tool-ratgeber__title">{article.title}</h2>
-      <div class="tool-ratgeber__body" data-nosnippet set:html={renderMarkdown(article.body)} />
-      <a class="link-underline tool-ratgeber__link" href={url}>{r.read} →</a>
-    </>
-  ) : (
-    <>
-      <h2 id="tool-ratgeber-heading" class="tool-ratgeber__title">{r.heading}</h2>
-      <a class="link-underline tool-ratgeber__link" href={url}>{slug && found !== "missing" ? r.read : r.more} →</a>
-    </>
+  <div class="tool-ratgeber__head">
+    <h2 id="tool-ratgeber-heading" class="tool-guide__h2">{r.heading}</h2>
+    <a class="link-underline tool-ratgeber__all" href={ratgeberUrl(null, lang)}>{r.more} →</a>
+  </div>
+  {cards.length > 0 && (
+    <ul class="tool-ratgeber__cards">
+      {cards.map((card) => (
+        <li>
+          <a class="ratgeber-card" href={card.url}>
+            {(card.category || card.readingMinutes) && (
+              <span class="ratgeber-card__meta">
+                {[card.category, card.readingMinutes ? r.minutes(card.readingMinutes) : ""].filter(Boolean).join(" · ")}
+              </span>
+            )}
+            <span class="ratgeber-card__title">{card.title}</span>
+            {card.excerpt && <span class="ratgeber-card__excerpt">{card.excerpt}</span>}
+            <span class="ratgeber-card__read">{r.read} →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   )}
 </section>

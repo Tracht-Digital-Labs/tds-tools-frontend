@@ -1,84 +1,80 @@
-/* ---- Ratgeber on the tool page (2026-10-24) ----
-   The tool's article from the blog CMS, or the link to it. prose.css is not
-   imported on this site, so the few elements a markdown body uses get their
-   rhythm here, scoped to the block. */
+/* ---- Ratgeber on the tool page (2026-12-15, redrawn as cards) ----
+   A band across the page's full width: heading with the link to the whole
+   Ratgeber, then up to three article cards in an intrinsic grid. */
 .tool-ratgeber {
-  margin-top: 3rem;
-  padding: clamp(1.25rem, 1rem + 1.5vw, 2rem);
+  margin-top: 3.5rem;
+  padding: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
   border-radius: var(--tds-radius-card);
   background: var(--color-soft);
 }
-.tool-ratgeber__eyebrow {
-  margin: 0 0 0.5rem;
+.tool-ratgeber__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+.tool-ratgeber__all {
+  font-size: 0.9375rem;
+}
+.tool-ratgeber__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ratgeber-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  height: 100%;
+  padding: 1.25rem 1.375rem;
+  border-radius: var(--tds-radius-card);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: background-color 160ms var(--tds-ease-out, ease-out);
+}
+.ratgeber-card:hover {
+  background: color-mix(in srgb, var(--color-primary) 6%, var(--color-paper));
+}
+.ratgeber-card__meta {
   font-family: var(--font-mono);
   font-size: 0.8125rem;
-  color: var(--color-ink);
+  color: var(--color-muted);
 }
-.tool-ratgeber__title {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-display);
-  font-weight: var(--tds-weight-display);
-  letter-spacing: var(--tds-tracking-display);
-  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
-  line-height: 1.2;
-  color: var(--color-black);
-}
-.tool-ratgeber__body {
-  max-width: 68ch;
-  line-height: 1.7;
-  color: var(--color-ink);
-}
-.tool-ratgeber__body > * + * {
-  margin-top: 1rem;
-}
-.tool-ratgeber__body :is(h2, h3, h4) {
-  margin-top: 1.75rem;
+.ratgeber-card__title {
   font-family: var(--font-display);
   font-weight: var(--tds-weight-display-tight);
-  line-height: 1.25;
+  letter-spacing: var(--tds-tracking-display-tight);
+  font-size: 1.1875rem;
+  line-height: 1.3;
   color: var(--color-black);
+  text-wrap: balance;
 }
-.tool-ratgeber__body h2 { font-size: 1.375rem; }
-.tool-ratgeber__body :is(h3, h4) { font-size: 1.125rem; }
-.tool-ratgeber__body :is(ul, ol) {
-  padding-left: 1.25rem;
+.ratgeber-card__excerpt {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-muted);
+  text-wrap: pretty;
 }
-.tool-ratgeber__body ul { list-style: disc; }
-.tool-ratgeber__body ol { list-style: decimal; }
-.tool-ratgeber__body a {
-  color: var(--color-primary);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-.tool-ratgeber__body img {
-  max-width: 100%;
-  height: auto;
-  border-radius: var(--tds-radius-sm);
-}
-.tool-ratgeber__body :is(pre, code) {
-  font-family: var(--font-mono);
-  font-size: 0.875em;
-}
-.tool-ratgeber__body pre {
-  overflow-x: auto;
-  padding: 0.75rem 1rem;
-  border-radius: var(--tds-radius-sm);
-  background: var(--color-paper);
-}
-.tool-ratgeber__body blockquote {
-  padding: 0.75rem 1rem;
-  background: var(--color-paper);
-}
-.tool-ratgeber__link {
-  display: inline-block;
-  margin-top: 1.25rem;
+.ratgeber-card__read {
+  margin-top: auto;
+  padding-top: 0.25rem;
   font-weight: 600;
+  font-size: 0.9375rem;
   color: var(--color-primary);
+}
+.ratgeber-card:hover .ratgeber-card__read {
+  text-decoration: underline;
 }
 
 /* ---- Maker sentence and service link (2026-12-15, #2) ---- */
 .tool-offer {
-  margin: 1.5rem 0 0;
+  margin: 2rem 0 0;
   font-size: 0.9375rem;
   line-height: 1.6;
   color: var(--color-ink);

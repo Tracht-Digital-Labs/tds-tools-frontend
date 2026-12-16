@@ -58,64 +58,72 @@ const stand = updatedAt
   </h2>
   <span aria-hidden="true" class="tool-guide__mark"></span>
 
-  <div class="tool-guide__intro">
-    {guide.intro.map((p) => <p>{p}</p>)}
+  {/* Two columns from 80rem (2026-12-15): the reading text left, the figure,
+      the use cases and the FAQ right. One column below, in this order. */}
+  <div class="tool-guide__grid">
+    <div class="tool-guide__col">
+      <div class="tool-guide__intro">
+        {guide.intro.map((p) => <p>{p}</p>)}
+      </div>
+
+      <h3 id="guide-steps" class="tool-guide__h3">{s.guideSteps}</h3>
+      {/* A real <ol>: the steps are ordered, and the counter is drawn from the
+          list rather than typed into the copy, so inserting a step cannot leave a
+          wrong number behind. */}
+      <ol class="tool-guide__steps">
+        {guide.steps.map((step) => (
+          <li>
+            <p class="tool-guide__step-title">{step.title}</p>
+            <p class="tool-guide__step-text">{step.description}</p>
+          </li>
+        ))}
+      </ol>
+
+      <h3 class="tool-guide__h3">{s.guidePrivacy}</h3>
+      <p class="tool-guide__privacy">{guide.privacy}</p>
+
+      {/* Stand and author. Answer engines weigh freshness and a named author, and
+          so does a reader deciding whether a note about a file format or a legal
+          duty still holds. Both values are real: the date is the guide's own
+          `updatedAt`, the author the person the Impressum names. The `<time>`
+          carries the machine date that the page's `dateModified` repeats. */}
+      {stand && (
+        <p class="tool-guide__meta">
+          {lang === "de" ? "Stand" : "Updated"}: <time datetime={updatedAt}>{stand}</time>
+          <span aria-hidden="true"> · </span>
+          {lang === "de" ? "Von" : "By"}{" "}
+          <a href={`${links.main}/#about`} class="tnav-link link-underline">{seoConfig.founder.name}</a>
+          {lang === "de"
+            ? `, ${seoConfig.founder.jobTitle}, ${seoConfig.name}`
+            : `, owner and developer, ${seoConfig.name}`}
+        </p>
+      )}
+    </div>
+    <div class="tool-guide__col">
+      <slot name="figure" />
+      <h3 class="tool-guide__h3">{s.guideUseCases}</h3>
+      <ul class="tool-guide__cases">
+        {guide.useCases.map((c) => (
+          <li>
+            <p class="tool-guide__case-title">{c.title}</p>
+            <p class="tool-guide__case-text">{c.text}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="tool-guide__h3">{s.guideFaq}</h3>
+      {/* <details> so the answers are in the DOM from the start — a FAQ built
+          from JavaScript is invisible to the crawler that the FAQPage node is
+          for. No `name` attribute: an exclusive accordion would collapse the
+          answer a reader just opened when they open the next one. */}
+      <div class="tool-guide__faq">
+        {guide.faq.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
   </div>
-
-  <h3 class="tool-guide__h3">{s.guideUseCases}</h3>
-  <ul class="tool-guide__cases">
-    {guide.useCases.map((c) => (
-      <li>
-        <p class="tool-guide__case-title">{c.title}</p>
-        <p class="tool-guide__case-text">{c.text}</p>
-      </li>
-    ))}
-  </ul>
-
-  <h3 class="tool-guide__h3">{s.guideSteps}</h3>
-  {/* A real <ol>: the steps are ordered, and the counter is drawn from the
-      list rather than typed into the copy, so inserting a step cannot leave a
-      wrong number behind. */}
-  <ol class="tool-guide__steps">
-    {guide.steps.map((step) => (
-      <li>
-        <p class="tool-guide__step-title">{step.title}</p>
-        <p class="tool-guide__step-text">{step.description}</p>
-      </li>
-    ))}
-  </ol>
-
-  <h3 class="tool-guide__h3">{s.guidePrivacy}</h3>
-  <p class="tool-guide__privacy">{guide.privacy}</p>
-
-  <h3 class="tool-guide__h3">{s.guideFaq}</h3>
-  {/* <details> so the answers are in the DOM from the start — a FAQ built
-      from JavaScript is invisible to the crawler that the FAQPage node is
-      for. No `name` attribute: an exclusive accordion would collapse the
-      answer a reader just opened when they open the next one. */}
-  <div class="tool-guide__faq">
-    {guide.faq.map((item) => (
-      <details>
-        <summary>{item.q}</summary>
-        <p>{item.a}</p>
-      </details>
-    ))}
-  </div>
-
-  {/* Stand and author. Answer engines weigh freshness and a named author, and
-      so does a reader deciding whether a note about a file format or a legal
-      duty still holds. Both values are real: the date is the guide's own
-      `updatedAt`, the author the person the Impressum names. The `<time>`
-      carries the machine date that the page's `dateModified` repeats. */}
-  {stand && (
-    <p class="tool-guide__meta">
-      {lang === "de" ? "Stand" : "Updated"}: <time datetime={updatedAt}>{stand}</time>
-      <span aria-hidden="true"> · </span>
-      {lang === "de" ? "Von" : "By"}{" "}
-      <a href={`${links.main}/#about`} class="tnav-link link-underline">{seoConfig.founder.name}</a>
-      {lang === "de"
-        ? `, ${seoConfig.founder.jobTitle}, ${seoConfig.name}`
-        : `, owner and developer, ${seoConfig.name}`}
-    </p>
-  )}
 </section>

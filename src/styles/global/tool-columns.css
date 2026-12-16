@@ -1,48 +1,111 @@
-/* ---- Tool page columns ----
-   The page runs on the full-width shell, like the catalog. In one column that
-   wide the guide stops at 68ch beside a screen's width of nothing, so from
-   80rem the tool, the ad and the guide keep the main column and the related
-   tools move into a column beside them. Below that it is
-   the single column it always was, in the same order: the DOM order is the
-   reading and tab order at every width.
+/* ---- Tool page across the full width (2026-12-15, asked for) ----
+   Until now the related tools sat in a side column that ended after one
+   screen, and the guide stopped at 68ch beside it, so most of the page used
+   less than half of a wide screen. Now each zone takes the row it needs:
 
-   After `.tool-related` (`tool-guide.css`, imported first) on purpose — the
-   aside resets its margin-top at the same specificity, so source order is
-   what lets it win. */
-.tool-layout,
-.tool-main,
-.tool-aside {
+   - `.tool-top`: the tool and, from 80rem, the guide's steps in short beside
+     it (`ToolQuickSteps`); a wide workspace takes the whole row (`.tool-wide`);
+   - `.tool-guide__grid`: the guide in two columns from 80rem;
+   - the Ratgeber band and the related tools span the row (their own files).
+
+   Below 80rem every zone is one column, in DOM order. */
+.tool-top,
+.tool-wide,
+.tool-top__main {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   min-width: 0;
 }
 @media (min-width: 80rem) {
-  .tool-layout {
+  .tool-top {
     display: grid;
     grid-template-columns: minmax(0, 1fr) clamp(18rem, 22vw, 24rem);
     align-items: start;
     gap: 1.5rem clamp(2rem, 3vw, 3.5rem);
   }
-  .tool-aside {
-    gap: 2.5rem;
-  }
-  .tool-aside > * {
-    margin-top: 0;
-  }
 }
 
-/* A `layout: "wide"` tool (a workspace with editor + preview) spans the
-   content width above the two columns instead of sharing a row with the
-   related tools. Same vertical rhythm as the column gaps. */
-.tool-wide {
+/* The steps in short: only beside the tool. Below 80rem the guide follows
+   the tool directly and carries the same steps in full. */
+.tool-quick {
+  display: none;
+}
+@media (min-width: 80rem) {
+  .tool-quick {
+    display: block;
+    position: sticky;
+    top: 6rem;
+    padding: 1.5rem;
+    border-radius: var(--tds-radius-card);
+    background: var(--color-soft);
+  }
+}
+.tool-quick__heading {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-weight: var(--tds-weight-display-tight);
+  letter-spacing: var(--tds-tracking-display-tight);
+  font-size: 1.125rem;
+  line-height: 1.25;
+  color: var(--color-black);
+}
+.tool-quick__steps {
+  counter-reset: quick;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  min-width: 0;
-  margin-bottom: 1.5rem;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+.tool-quick__steps > li {
+  counter-increment: quick;
+  position: relative;
+  padding-left: 2.25rem;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+.tool-quick__steps > li::before {
+  content: counter(quick, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: 0.0625rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+.tool-quick__more {
+  font-size: 0.9375rem;
 }
 
+/* The guide in two columns: reading text left, figure, use cases and FAQ
+   right. Each text keeps its 68ch measure inside its column. */
+.tool-guide__grid {
+  display: grid;
+  gap: 0 clamp(2rem, 4vw, 5rem);
+}
+@media (min-width: 80rem) {
+  .tool-guide__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+  /* The right column opens with the figure, level with the intro. */
+  .tool-guide__grid .tool-guide__photo {
+    margin-top: 0;
+  }
+  /* Beside the intro the use cases read better as one list than as two
+     narrow columns. */
+  .tool-guide__grid .tool-guide__cases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.tool-guide__col {
+  min-width: 0;
+}
+
+/* ---- Guide typography ---- */
 .tool-guide__h2 {
   margin: 0;
   font-family: var(--font-display);

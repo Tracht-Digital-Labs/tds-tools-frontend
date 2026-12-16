@@ -21,6 +21,7 @@ import { copy } from "./i18n";
 import { absolute } from "./sitemap";
 import { localizedPath, seoConfig } from "./seo";
 import { categoryLabels, categoryOrder, links, site } from "./site";
+import { ONLINE_TOOLS, staysOnDevice } from "./dataFlow";
 
 /** One tool, as this file names it. */
 export interface LlmsTool {
@@ -78,11 +79,13 @@ export function renderLlmsTxt(input: LlmsInput): string {
   // ── the one thing this site can say that its competitors cannot ─────────
   out("## Datenschutz");
   out();
-  out("Die Werkzeuge rechnen im Browser. Eingaben, Dateien und Bilder werden nicht");
-  out("auf einen Server geladen: es gibt keine Gegenstelle, an die etwas gesendet");
-  out("werden könnte, und die meisten Werkzeuge arbeiten nach dem Laden der Seite");
-  out("auch ohne Netzverbindung weiter. Wo ein Werkzeug davon abweicht, sagt sein");
-  out("Ratgeber es im Abschnitt zum Datenschutz.");
+  out("Die Werkzeuge rechnen im Browser. Dateien und Eingaben werden weder auf einen");
+  out("Server geladen noch gespeichert, auch nicht im Browser-Speicher. Eine");
+  out("Verbindung nach draußen brauchen nur diese Werkzeuge:");
+  out();
+  for (const tool of input.tools.filter((x) => !staysOnDevice(x.slug))) {
+    out(`- **${tool.name}**: ${ONLINE_TOOLS[tool.slug].de}`);
+  }
   out();
 
   // ── the catalogue page's FAQ, verbatim: one source for page and file ────

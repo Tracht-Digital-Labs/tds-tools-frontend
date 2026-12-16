@@ -90,6 +90,23 @@ export interface SiteCopy {
     login: string;
     noLogin: string;
     browser: string;
+    /** Only on tools that keep everything on the device (`lib/dataFlow.ts`). */
+    noUpload: string;
+  };
+  /**
+   * What happens to files and inputs, under the catalog (2026-12-16). Facts
+   * only: the tools that do send something come from `ONLINE_TOOLS`.
+   */
+  privacy: {
+    heading: string;
+    local: (onDevice: number, total: number) => string;
+    nothingStored: string;
+    ocr: string;
+    check: string;
+    online: string;
+    account: string;
+    /** Rendered only while ads are switched on. */
+    ads: string;
   };
   /** The short FAQ under the catalog; feeds the visible block and FAQPage. */
   catalogFaqHeading: string;
@@ -138,7 +155,7 @@ export const copy = {
      * still fit inside the ~160 characters a SERP renders.
      */
     description:
-      "Bilder komprimieren, QR-Codes erstellen, UTM-Links, PDF und Texterkennung im Browser, vieles kostenlos, ohne Anmeldung. Von TDS mit Sitz in Schwarzenbek.",
+      "Bilder komprimieren, QR-Codes, UTM-Links, PDF und Texterkennung im Browser: ohne Upload, vieles kostenlos. Von TDS mit Sitz in Schwarzenbek.",
     heroHeadlineLead: "Digitale",
     heroHeadlineAccent: "Werkzeuge",
     heroHeadlineTail: "direkt im Browser.",
@@ -193,6 +210,21 @@ export const copy = {
       login: "Mit Anmeldung",
       noLogin: "Ohne Anmeldung",
       browser: "Läuft im Browser",
+      noUpload: "Ohne Upload",
+    },
+    privacy: {
+      heading: "Was mit Dateien und Eingaben passiert",
+      local: (onDevice, total) =>
+        `${onDevice} der ${total} Werkzeuge arbeiten vollständig auf dem eigenen Gerät. Ein Foto oder ein PDF wird im Browser geöffnet und dort verarbeitet, auch das Ergebnis entsteht dort und wird heruntergeladen oder kopiert. Die Datei wird nicht hochgeladen. Weder diese Website noch ein anderer Dienst bekommt ihren Inhalt zu sehen.`,
+      nothingStored:
+        "Gespeichert wird dabei nichts, auch nicht im Speicher des Browsers. Es gibt keinen Verlauf und keine Kopie für später. Wird der Tab geschlossen, sind Eingaben und Ergebnisse weg. Was bleiben soll, wird vorher heruntergeladen.",
+      ocr: "Das gilt auch für die Texterkennung: Das Erkennungsmodell wird beim ersten Einsatz von dieser Website geladen, das Bild verlässt das Gerät nicht.",
+      check:
+        "Nachprüfen lässt sich das im Browser selbst. Die Entwicklerwerkzeuge öffnen (meist mit F12), den Reiter „Netzwerk“ wählen und eine Datei verarbeiten: Es geht keine Anfrage hinaus, die die Datei enthält.",
+      online: "Eine Verbindung nach draußen brauchen nur diese Werkzeuge, und nur für den Teil der Arbeit, der hier steht:",
+      account:
+        "Für die Premium-Werkzeuge gibt es ein Konto. Darin stehen Anmeldung und Abo, keine Dateien und keine Eingaben aus den Werkzeugen.",
+      ads: "Getrennt davon zeigt die Website nach Einwilligung Werbung von Google. Die Werbung erfasst Seitenaufrufe, aber keine Dateien und keine Eingaben aus den Werkzeugen.",
     },
     catalogFaqHeading: "Häufige Fragen",
     catalogFaq: [
@@ -201,8 +233,8 @@ export const copy = {
         a: "Jedes Werkzeug mit dem Kennzeichen „Kostenlos“ ist ohne Bezahlung nutzbar. Braucht es ein Konto, steht zusätzlich „Mit Anmeldung“ daran. Premium-Werkzeuge laufen über ein Monatsabo, zum Ende jedes Abrechnungsmonats kündbar.",
       },
       {
-        q: "Werden Dateien oder Eingaben hochgeladen?",
-        a: "Nein. Die Werkzeuge rechnen im Browser, Eingaben, Dateien und Bilder verlassen das Gerät nicht. Wo ein Werkzeug davon abweicht, sagt es sein Ratgeber im Abschnitt zum Datenschutz.",
+        q: "Werden Dateien oder Eingaben hochgeladen oder gespeichert?",
+        a: "Nein. Dateien und Eingaben werden im Browser verarbeitet und weder hochgeladen noch gespeichert, auch nicht im Browser-Speicher. Eine Verbindung brauchen nur der Anfahrtskosten-Rechner für die Route und das Designsystem-Studio für Website-Analyse und Export. Was dabei übertragen wird, steht unter der Werkzeugliste und im Ratgeber des Werkzeugs.",
       },
       {
         q: "Muss etwas installiert werden?",
@@ -244,7 +276,7 @@ export const copy = {
   en: {
     tagline: "Digital tools for business, much of it free",
     description:
-      "Compress images, create QR codes, UTM links, PDF tools and OCR in your browser, much of it free, no sign-up. By TDS in Schwarzenbek near Hamburg.",
+      "Compress images, create QR codes, UTM links, PDF tools and OCR in your browser: no upload, much of it free. By TDS in Schwarzenbek near Hamburg.",
     heroHeadlineLead: "Digital",
     heroHeadlineAccent: "tools",
     heroHeadlineTail: "right in your browser.",
@@ -299,6 +331,21 @@ export const copy = {
       login: "Sign-in required",
       noLogin: "No sign-up",
       browser: "Runs in your browser",
+      noUpload: "No upload",
+    },
+    privacy: {
+      heading: "What happens to files and inputs",
+      local: (onDevice, total) =>
+        `${onDevice} of the ${total} tools work entirely on your own device. A photo or a PDF is opened in the browser and processed there, and the result is made there too, ready to download or copy. The file is not uploaded. Neither this site nor any other service gets to see its content.`,
+      nothingStored:
+        "Nothing is stored along the way, not even in browser storage. There is no history and no copy for later. Close the tab and the inputs and results are gone; anything worth keeping is downloaded first.",
+      ocr: "That holds for text recognition too: the recognition model is loaded from this site the first time, the image never leaves the device.",
+      check:
+        "This can be checked in the browser itself. Open the developer tools (usually F12), choose the “Network” tab and process a file: no request containing the file goes out.",
+      online: "Only these tools need a connection to the outside, and only for the part of the job described here:",
+      account:
+        "The premium tools come with an account. It holds the sign-in and the subscription, no files and no inputs from the tools.",
+      ads: "Separately, the site shows Google ads once consent is given. They record page views, not files or inputs from the tools.",
     },
     catalogFaqHeading: "Frequently asked questions",
     catalogFaq: [
@@ -307,8 +354,8 @@ export const copy = {
         a: "Every tool marked “Free” can be used without paying. If it needs an account, it is also marked “Sign-in required”. Premium tools come with a monthly subscription, cancellable at the end of any billing month.",
       },
       {
-        q: "Are files or inputs uploaded?",
-        a: "No. The tools compute in your browser; inputs, files and images never leave your device. Where a tool differs, its guide says so in the section on data.",
+        q: "Are files or inputs uploaded or stored?",
+        a: "No. Files and inputs are processed in the browser and neither uploaded nor stored, not even in browser storage. Only the Travel Cost Calculator needs a connection, for the route, and the Design System Studio, for website analysis and export. What is sent then is listed below the tools and in each tool's guide.",
       },
       {
         q: "Is there anything to install?",

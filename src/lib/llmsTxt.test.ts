@@ -60,7 +60,8 @@ describe("llms.txt", () => {
 
   it("keeps the claim that distinguishes the site", () => {
     expect(llms).toMatch(/im Browser/);
-    expect(llms).toMatch(/nicht\s+auf einen Server geladen/);
+    expect(llms).toMatch(/weder auf einen\s+Server geladen noch gespeichert/);
+    expect(llms).toMatch(/\*\*Anfahrtskosten-Rechner\*\*: Beim Klick/);
   });
 
   it("keeps the site's copy rules", () => {

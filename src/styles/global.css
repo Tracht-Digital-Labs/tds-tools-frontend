@@ -1,5 +1,10 @@
 @import "tailwindcss/index.css";
 
+/* The agent docs quote class names as examples of what NOT to write
+   (`rounded-[var(--tds-radius-*)]`); Tailwind's source detection read them as
+   real classes and emitted invalid CSS (a build warning since 4.3.5). */
+@source not "../../docs";
+
 /* Shared design library — this site renders the **blog** surface
    (`data-surface="blog"` on <html> in Layout.astro), the same layer
    `blog.tracht-digital.de` renders: the flat "kantig" kit from the design-system

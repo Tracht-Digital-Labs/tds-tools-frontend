@@ -30,7 +30,7 @@ describe("split stylesheets", () => {
       const rest = index
         .replace(/\/\*[\s\S]*?\*\//g, "")
         .replace(IMPORT, "")
-        .replace(/^@(import|source) "[^"]+";$/gm, "");
+        .replace(/^@(import|source(?: not)?) "[^"]+";$/gm, "");
       expect(rest.trim()).toBe("");
     });
   }

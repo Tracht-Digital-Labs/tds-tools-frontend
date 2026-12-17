@@ -145,6 +145,10 @@ function card(opts: {
       style: {
         width: `${WIDTH}px`,
         height: `${HEIGHT}px`,
+        // Satori 0.66 sizes boxes as content-box: without this the 72px padding
+        // is added to the 630px height and the footer row is drawn below the
+        // card, where nobody sees it (2026-12-17).
+        boxSizing: "border-box",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
@@ -188,13 +192,17 @@ function card(opts: {
   } as Node;
 }
 
-async function rasterise(tree: Node): Promise<Buffer> {
+async function toSvg(tree: Node): Promise<string> {
   const { lato } = loadFonts();
-  const svg = await satori(tree, {
+  return satori(tree, {
     width: WIDTH,
     height: HEIGHT,
     fonts: [{ name: "Lato", data: lato, weight: 700, style: "normal" }],
   });
+}
+
+async function rasterise(tree: Node): Promise<Buffer> {
+  const svg = await toSvg(tree);
   return new Resvg(svg, { fitTo: { mode: "width", value: WIDTH } }).render().asPng();
 }
 
@@ -225,21 +233,27 @@ export const DEFAULT_OG_HEADLINES: Record<"de" | "en", [string, string]> = {
  * site itself no longer made. The per-tool cards below were always honest,
  * because their badge is derived from `isPremium`.
  */
-export async function renderDefaultOgPng(lang: "de" | "en" = "de"): Promise<Buffer> {
+function defaultCard(lang: "de" | "en"): Node {
   const headline = DEFAULT_OG_HEADLINES[lang];
+  return card({
+    eyebrow: site.name,
+    headline: [
+      { type: "span", props: { children: headline[0] } },
+      { type: "span", props: { style: { color: CORAL }, children: headline[1] } },
+    ],
+    headlineSize: "84px",
+    footerLeft: "tools.tracht-digital.de",
+    footerRight: "Schwarzenbek · Hamburg",
+  });
+}
 
-  return rasterise(
-    card({
-      eyebrow: site.name,
-      headline: [
-        { type: "span", props: { children: headline[0] } },
-        { type: "span", props: { style: { color: CORAL }, children: headline[1] } },
-      ],
-      headlineSize: "84px",
-      footerLeft: "tools.tracht-digital.de",
-      footerRight: "Schwarzenbek · Hamburg",
-    }),
-  );
+export async function renderDefaultOgPng(lang: "de" | "en" = "de"): Promise<Buffer> {
+  return rasterise(defaultCard(lang));
+}
+
+/** The catalog card as SVG, before rasterising: what `render.test.ts` measures. */
+export function renderDefaultOgSvg(lang: "de" | "en" = "de"): Promise<string> {
+  return toSvg(defaultCard(lang));
 }
 
 export interface ToolCardInput {

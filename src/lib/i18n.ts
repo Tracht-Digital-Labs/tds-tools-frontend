@@ -276,7 +276,7 @@ export const copy = {
   en: {
     tagline: "Digital tools for business, much of it free",
     description:
-      "Compress images, create QR codes, UTM links, PDF tools and OCR in your browser: no upload, much of it free. By TDS near Hamburg.",
+      "Compress images, create QR codes, UTM links, PDF tools and OCR in your browser: no upload, much of it free. By TDS in Schwarzenbek.",
     heroHeadlineLead: "Digital",
     heroHeadlineAccent: "tools",
     heroHeadlineTail: "right in your browser.",

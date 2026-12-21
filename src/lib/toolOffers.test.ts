@@ -27,8 +27,8 @@ describe("the service under every tool (#2)", () => {
   });
 
   it("names the maker with its seat in both languages and addresses no one", () => {
-    expect(copy.de.offer.maker).toBe("Diese Werkzeuge baut Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg.");
-    expect(copy.en.offer.maker).toMatch(/based in Schwarzenbek near Hamburg/);
+    expect(copy.de.offer.maker).toBe("Diese Werkzeuge baut Tracht Digital Solutions mit Sitz nahe Hamburg.");
+    expect(copy.en.offer.maker).toMatch(/based near Hamburg/);
     expect(copy.de.offer.maker).not.toMatch(/\b(Sie|du|Ihr|dein)\b/);
   });
 

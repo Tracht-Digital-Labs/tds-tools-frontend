@@ -32,7 +32,7 @@ export const site = {
    * that bound.
    *
    * This was 201 characters until 2026-08-16, so everything from "Von Tracht
-   * Digital Solutions, 21493 Schwarzenbek bei Hamburg" onward was cut in the
+   * Digital Solutions, 21493 Schwarzenbek" onward was cut in the
    * SERP: the site lost its brand AND its local signal while keeping the
    * generic half. Exactly the defect the landingpage's seo.ts fixed in
    * 2026-07-29, repeated here because nothing measured it.

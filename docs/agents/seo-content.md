@@ -1,7 +1,7 @@
 # SEO, languages and content
 
 SEO rides along with every page or section change: title, description, canonical, JSON-LD and sitemap. Keywords:
-"Digitalisierung für Unternehmen", 21493 Schwarzenbek bei Hamburg (NAP matches the Impressum).
+"Digitalisierung für Unternehmen", 21493 Schwarzenbek (NAP matches the Impressum).
 
 ## Identity and structured data
 

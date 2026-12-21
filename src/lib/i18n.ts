@@ -269,14 +269,14 @@ export const copy = {
       minutes: (n: number) => `${n} Min. Lesezeit`,
     },
     offer: {
-      maker: "Diese Werkzeuge baut Tracht Digital Solutions mit Sitz in Schwarzenbek bei Hamburg.",
+      maker: "Diese Werkzeuge baut Tracht Digital Solutions mit Sitz nahe Hamburg.",
       related: "Passend dazu:",
     },
   },
   en: {
     tagline: "Digital tools for business, much of it free",
     description:
-      "Compress images, create QR codes, UTM links, PDF tools and OCR in your browser: no upload, much of it free. By TDS in Schwarzenbek near Hamburg.",
+      "Compress images, create QR codes, UTM links, PDF tools and OCR in your browser: no upload, much of it free. By TDS near Hamburg.",
     heroHeadlineLead: "Digital",
     heroHeadlineAccent: "tools",
     heroHeadlineTail: "right in your browser.",
@@ -390,7 +390,7 @@ export const copy = {
       minutes: (n: number) => `${n} min read`,
     },
     offer: {
-      maker: "These tools are built by Tracht Digital Solutions, based in Schwarzenbek near Hamburg.",
+      maker: "These tools are built by Tracht Digital Solutions, based near Hamburg.",
       related: "Related:",
     },
   },

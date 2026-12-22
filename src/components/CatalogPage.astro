@@ -134,7 +134,7 @@ const jsonLd = asGraph(
     {orderedTools.length === 0 ? (
       <p class="text-[color:var(--color-muted)]">{s.emptyCatalog}</p>
     ) : (
-      <section aria-labelledby="catalog-heading">
+      <section aria-labelledby="catalog-heading" data-season-find="catalog" data-season-find-edge="br">
         <div class="cat-head">
           {/* Counter (and the hidden h1) as one group; the filter toggle keeps
               the right end of the line. */}

@@ -120,6 +120,12 @@ Easter Good Friday–Easter Monday, Halloween 24–31 Oct, by the visitor's own 
   text stays in front. Hat and footer edge lie behind their host's letters.
 - `src/__tests__/seasons.test.ts` pins the wiring.
 
+**Hidden figures** (2026-12-22, asked for: other figures on every site): tds-shared `mountSeasonFinds` in `Layout.astro`
+puts the tools site's two figures (penguin and star, clock and sparkler, tulip and lamb, sweet and witch hat) into the
+places `lib/seasonFinds.ts` lists: under the catalog, the premium offer, a tool's quick steps and its guide. Hosts never
+clip and are never links (the catalog's place is its `section`, never the `ul`); `seasonFinds.test.ts` holds that every
+place is marked once.
+
 ## Build CSS
 
 - **`postcss.config.mjs` is required.** Tailwind v4 runs through `@tailwindcss/postcss` (never the Vite plugin);

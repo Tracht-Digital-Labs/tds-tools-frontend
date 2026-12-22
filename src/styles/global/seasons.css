@@ -4,6 +4,13 @@
    card and tool, so they show in the margins and gaps and never cover a
    control. The greeting opens the catalogue's heading row; the hat sits on
    the logo, the footer's edge carries the season. */
+/* html and body both paint the opaque ground, so the scene's z-index: -1
+   layer would sit under the body's background and never show. Its own
+   stacking context puts the layer above that ground and below every card;
+   position: fixed is unaffected. */
+body {
+  isolation: isolate;
+}
 .cat-head__title .tds-season-greeting {
   --tds-season-greeting-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
   margin: 0;

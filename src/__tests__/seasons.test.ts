@@ -19,6 +19,10 @@ describe("holiday seasons (tds-shared seasons)", () => {
     expect(body.indexOf("seasonSceneMarkup()")).toBeLessThan(body.indexOf("<a href=\"#main\""));
   });
 
+  it("gives the body its own stacking context, or the layer hides under its ground", () => {
+    expect(read("styles", "global", "seasons.css")).toMatch(/body\s*\{\s*isolation:\s*isolate;/);
+  });
+
   it("takes the decoration from tds-shared, never a local copy", () => {
     expect(read("styles", "global.css")).toContain('@import "@tracht-digital-labs/tds-shared/styles/seasons.css";');
     expect(read("styles", "global", "seasons.css")).not.toMatch(/@keyframes/);

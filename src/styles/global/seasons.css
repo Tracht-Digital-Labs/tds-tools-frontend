@@ -1,0 +1,18 @@
+/* === Holiday seasons (tds-shared seasons, 2026-12-22) =================
+   Asked for: the landing page's seasonal themes on the tools site too. The
+   particles lie on one fixed layer over the page's ground and under every
+   card and tool, so they show in the margins and gaps and never cover a
+   control. The greeting opens the catalogue's heading row; the hat sits on
+   the logo, the footer's edge carries the season. */
+.cat-head__title .tds-season-greeting {
+  --tds-season-greeting-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+  margin: 0;
+}
+@media print {
+  .tds-season-scene,
+  .tds-season-hat,
+  .tds-season-edge,
+  .tds-season-greeting {
+    display: none !important;
+  }
+}

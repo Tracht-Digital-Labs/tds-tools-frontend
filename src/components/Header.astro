@@ -16,6 +16,7 @@
  * away while scrolling down.
  */
 import { AccountMenu } from "@tracht-digital-labs/tds-shared/islands/account-menu";
+import { seasonHatMarkup } from "@tracht-digital-labs/tds-shared/seasons";
 import { ThemeToggle } from "@tracht-digital-labs/tds-shared/islands/theme-toggle";
 import { propertyContact, propertyNav } from "@tracht-digital-labs/tds-shared/nav";
 import { site } from "~/lib/site";
@@ -72,10 +73,11 @@ const langHrefs: { code: Lang; href: string; label: string }[] = [
           drop that and the link announces as "Tools". */}
       <a
         href={`${base}/`}
-        class="tds-sitebar__brand brand-wordmark"
+        class="tds-sitebar__brand brand-wordmark tds-season-hat-host"
         aria-label={`${site.fullName}: ${s.navAllTools}`}
       >
         <span class="brand-logo" aria-hidden="true"></span>
+        <Fragment set:html={seasonHatMarkup()} />
         <span class="accent-italic">Online-Tools</span>
       </a>
       <span class="tds-sitebar__divider" aria-hidden="true"></span>

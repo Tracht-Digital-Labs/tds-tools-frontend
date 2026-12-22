@@ -104,6 +104,19 @@ path). Copy reaches the script as data attributes, never by importing `~/lib/i18
   uses `translate`, so neither overwrites the other.
 - **Never transition a `box-shadow`.**
 
+## Holiday seasons (tds-shared `./seasons`, 2026-12-22)
+
+Asked for: the landing page's seasonal themes on the tools site too. Christmas 1–26 Dec, New Year 27 Dec–6 Jan,
+Easter Good Friday–Easter Monday, Halloween 24–31 Oct, by the visitor's own date (`seasonBootScript()` inline in
+`<head>`; the cache never carries a season). Preview: `?season=weihnachten|jahreswechsel|ostern|halloween`,
+`?season=aus`. Everything comes from tds-shared; `styles/global/seasons.css` only places it.
+
+- **Particles on one fixed layer** as the body's first child: over the page's ground, under every card and tool,
+  no pointer. They show in the margins and gaps and never cover a control.
+- **The greeting** opens the catalogue's heading row (there is no hero); the hat sits on the logo, the footer's top
+  edge carries the season; the magic word ignores keys typed into a tool's fields. Print hides all of it.
+- `src/__tests__/seasons.test.ts` pins the wiring.
+
 ## Build CSS
 
 - **`postcss.config.mjs` is required.** Tailwind v4 runs through `@tailwindcss/postcss` (never the Vite plugin);

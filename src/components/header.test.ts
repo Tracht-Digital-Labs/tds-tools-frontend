@@ -153,7 +153,7 @@ describe("the property bar", () => {
   it("is the shared bar, at the page's own edges", () => {
     expect(source).toContain('<div class="tds-shell tds-sitebar">');
     expect(source).not.toMatch(/max-w-6xl/);
-    expect(source).toContain('class="tds-sitebar__brand brand-wordmark"');
+    expect(source).toContain('class="tds-sitebar__brand brand-wordmark tds-season-hat-host"');
     expect(source).toContain('<span class="tds-sitebar__divider" aria-hidden="true">');
   });
 
@@ -161,7 +161,7 @@ describe("the property bar", () => {
     const islands = source.split('<div class="tds-sitebar__island">');
     expect(islands, "exactly two islands").toHaveLength(3);
     const [, first, second] = islands as [string, string, string];
-    expect(first).toContain('class="tds-sitebar__brand brand-wordmark"');
+    expect(first).toContain('class="tds-sitebar__brand brand-wordmark tds-season-hat-host"');
     expect(first).toContain('<nav class="tds-sitebar__nav"');
     expect(first).not.toContain("tds-sitebar__actions");
     expect(second).toContain('<div class="tds-sitebar__desktop">');

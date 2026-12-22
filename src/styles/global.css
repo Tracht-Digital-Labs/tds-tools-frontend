@@ -55,6 +55,7 @@
    only, off under reduced motion. */
 @import "@tracht-digital-labs/tds-shared/styles/page-transitions.css";
 @import "@tracht-digital-labs/tds-shared/styles/app-shell.css";
+@import "@tracht-digital-labs/tds-shared/styles/seasons.css";
 
 /* The site's own rules, in cascade order: a new rule goes into the partial
    it belongs to. */
@@ -71,6 +72,7 @@
 @import "./global/tap-targets.css";
 @import "./global/corners.css";
 @import "./global/category-colours.css";
+@import "./global/seasons.css";
 @import "./global/tools-nav.css";
 
 /* Scan the composed tool packages (in node_modules) for Tailwind utility

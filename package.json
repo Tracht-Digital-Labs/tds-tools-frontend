@@ -30,7 +30,7 @@
     "@fontsource-variable/plus-jakarta-sans": "^5.3.1",
     "@fontsource/lato": "^5.3.1",
     "@tailwindcss/postcss": "^4.3.5",
-    "@tracht-digital-labs/tds-shared": "^0.68.14",
+    "@tracht-digital-labs/tds-shared": "^0.68.15",
     "@tracht-digital-labs/tds-tool-businesscard": "^0.1.8",
     "@tracht-digital-labs/tds-tool-devkit": "^0.2.10",
     "@tracht-digital-labs/tds-tool-legal": "^0.1.14",

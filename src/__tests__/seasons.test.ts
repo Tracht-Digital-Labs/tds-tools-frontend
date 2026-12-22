@@ -11,7 +11,7 @@ describe("holiday seasons (tds-shared seasons)", () => {
   it("decides the season in the browser, before the first paint", () => {
     expect(layout).toContain("<script is:inline set:html={seasonBootScript()} />");
     expect(layout.indexOf("seasonBootScript()")).toBeLessThan(layout.indexOf("</head>"));
-    expect(layout).toMatch(/<script>[\s\S]*?mountSeasonEggs\(\);[\s\S]*?<\/script>/);
+    expect(layout).toMatch(/<script>[\s\S]*?mountSeasonEggs\(\);\s*mountSeasonPress\(\{ also: "\.more-cta" \}\);[\s\S]*?<\/script>/);
   });
 
   it("lays the particles under every card and tool, as the body's first layer", () => {

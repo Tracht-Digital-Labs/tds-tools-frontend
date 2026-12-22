@@ -21,6 +21,6 @@ interface Props {
 const { tool, lang, base, order, access, search } = Astro.props;
 ---
 
-<li class="tool-grid__cell" data-category={tool.category} data-access={access} data-search={search} data-order={order}>
+<li class="tool-grid__cell tool-card-slot" data-category={tool.category} data-access={access} data-search={search} data-order={order}>
   <ToolCard tool={tool} lang={lang} base={base} />
 </li>

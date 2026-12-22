@@ -24,8 +24,10 @@ html[data-surface="blog"] body {
 .tool-grid .tool-card {
   box-shadow: none;
 }
-.tool-card:is(:hover, :focus-within),
-.tool-grid .tool-card:is(:hover, :focus-within) {
+.tool-card-slot:hover > .tool-card,
+.tool-card:focus-within,
+.tool-grid .tool-card-slot:hover > .tool-card,
+.tool-grid .tool-card:focus-within {
   box-shadow: var(--tds-shadow-hard-hover);
 }
 

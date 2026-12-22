@@ -16,3 +16,7 @@
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: 1rem;
 }
+/* The slot is the grid item; the card fills it, as it did as the item. */
+.tool-related__grid > .tool-card-slot {
+  display: grid;
+}

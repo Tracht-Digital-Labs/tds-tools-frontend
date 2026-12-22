@@ -35,3 +35,21 @@ describe("split stylesheets", () => {
     });
   }
 });
+
+/*
+ * postcss-import stops at the first statement that is not an @import: every
+ * @import after it is dropped with only a dev-server warning. A @source placed
+ * between them once shipped the site without the shared design library.
+ */
+describe("global.css import order", () => {
+  it("lists every @import before any other statement", () => {
+    const statements = readFileSync(join(STYLES, "global.css"), "utf8")
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter(Boolean);
+    const firstOther = statements.findIndex((line) => !line.startsWith("@import "));
+    const lastImport = statements.findLastIndex((line) => line.startsWith("@import "));
+    expect(firstOther).toBeGreaterThan(lastImport);
+  });
+});

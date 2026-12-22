@@ -4,6 +4,7 @@
  * `pages/en/index.astro` — see the note in ToolPage.astro on why the body
  * lives in a component rather than in two route files.
  */
+import { seasonGreetingMarkup } from "@tracht-digital-labs/tds-shared/seasons";
 import Layout from "~/layouts/Layout.astro";
 import ToolCell from "~/components/ToolCell.astro";
 import PremiumSection from "~/components/PremiumSection.astro";
@@ -148,6 +149,9 @@ const jsonLd = asGraph(
                 load, so a screen reader still hears how many tools a filter
                 leaves. */}
             <span class="sr-only" data-tool-count aria-live="polite"></span>
+            {/* The season's greeting (tds-shared seasons): shown only while
+                html[data-season] is set; its words are generated content. */}
+            <Fragment set:html={seasonGreetingMarkup(lang, "p")} />
           </div>
           {/* The filter toggle (tds-shared .tds-filterbar__toggle, a brand
               button) at the right end of the heading row; its panel opens

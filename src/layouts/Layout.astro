@@ -28,6 +28,7 @@ import {
   splashScript,
   themeBootstrapScript,
 } from "@tracht-digital-labs/tds-shared/astro";
+import { seasonBootScript, seasonSceneMarkup } from "@tracht-digital-labs/tds-shared/seasons";
 import AppChrome from "~/components/AppChrome.astro";
 import Header from "~/components/Header.astro";
 import Footer from "~/components/Footer.astro";
@@ -190,6 +191,9 @@ const jsonLdText = jsonLd ? serializeJsonLd(jsonLd) : null;
         expression, written out unescaped — a raw body would need the script
         source inline). */}
     <script is:inline set:html={themeBootstrapScript} />
+    {/* The holiday season by the visitor's own date (tds-shared seasons, 2026-12-22):
+        sets html[data-season] before the first paint; the cache never carries one. */}
+    <script is:inline set:html={seasonBootScript()} />
     {/* First-load splash, once per tab session (tds-shared splashScript, 2026-12-02). */}
     <script is:inline set:html={splashScript} />
     {/* Errors shake: a refused field, an alert appearing, the button that sent it (tds-shared). */}
@@ -257,6 +261,9 @@ const jsonLdText = jsonLd ? serializeJsonLd(jsonLd) : null;
     <script is:inline type="speculationrules" set:html={speculationRules(["/og/"])} />
   </head>
   <body>
+    {/* The season's particles: one fixed layer over the page's ground, under
+        every card and every tool, taking no pointer (tds-shared seasons). */}
+    <Fragment set:html={seasonSceneMarkup()} />
     <a href="#main" class="absolute -top-full left-0 z-50 px-6 py-3 bg-[var(--color-surface-navy)] text-white text-sm font-semibold focus:top-0 transition-all">
       {t(lang).skipToContent}
     </a>
@@ -279,6 +286,13 @@ const jsonLdText = jsonLd ? serializeJsonLd(jsonLd) : null;
     {/* Besucher-Statistik: nothing until the visitor agrees to "Statistik" in
         the banner below; withdrawing deletes the ids. Tool inputs are never
         read — only `data-track` clicks, sections and page views. */}
+    <script>
+      // The season's magic word (tds-shared seasons); does nothing outside a
+      // season and never counts keys typed into a tool's fields.
+      import { mountSeasonEggs } from "@tracht-digital-labs/tds-shared/seasons";
+
+      mountSeasonEggs();
+    </script>
     <script>
       import { startAnalytics } from "@tracht-digital-labs/tds-shared/analytics";
 

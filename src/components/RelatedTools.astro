@@ -57,6 +57,7 @@ const related = slugs
         // translation that reads as neglect.
         const copy = toolCopyFor(lang, tool, site.name);
         return (
+          <div class="tool-card-slot">
           <a href={`${base}/tools/${tool.slug}`} class="tool-card">
             <span class="tool-card__title">
               <Icon name={tool.icon} class="h-5 w-5 text-[color:var(--color-accent)]" />
@@ -64,6 +65,7 @@ const related = slugs
             </span>
             <p class="tool-card__desc">{copy.description}</p>
           </a>
+          </div>
         );
       })}
     </div>

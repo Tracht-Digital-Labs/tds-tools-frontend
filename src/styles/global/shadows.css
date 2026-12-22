@@ -29,12 +29,18 @@
 /* Hover LIFTS a card toward the pointer (2026-09-26): 2px up-left while its
    offset grows by the same 2px. In the catalogue the active cell already
    rises above its neighbours (z-index 2), so the whole offset shows; the
-   tilt keeps `transform`, the lift uses `translate`. */
-.tool-card:is(:hover, :focus-within) {
+   tilt keeps `transform`, the lift uses `translate`.
+   The SLOT takes the hover (2026-12-22): the card clips its picture, so a
+   hover hold (tds-shared `base/hover-hold.css`) cannot reach past it, and a
+   card lifting from its own hover carried its edge away from the pointer and
+   flickered. The slot has the card's size and never moves. */
+.tool-card-slot:hover > .tool-card,
+.tool-card:focus-within {
   translate: -2px -2px;
   box-shadow: var(--tds-shadow-hard-hover);
 }
-.tool-grid .tool-card:is(:hover, :focus-within) {
+.tool-grid .tool-card-slot:hover > .tool-card,
+.tool-grid .tool-card:focus-within {
   box-shadow:
     inset -1px -1px 0 var(--color-line),
     var(--tds-shadow-hard-hover);
@@ -43,7 +49,8 @@
   transition-property: background-color, translate, transform;
 }
 @media (prefers-reduced-motion: reduce) {
-  .tool-card:is(:hover, :focus-within) {
+  .tool-card-slot:hover > .tool-card,
+  .tool-card:focus-within {
     translate: none;
   }
 }

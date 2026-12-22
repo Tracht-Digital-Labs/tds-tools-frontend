@@ -19,7 +19,7 @@ const { guide, lang } = Astro.props;
 const s = t(lang);
 ---
 
-<aside class="tool-quick" aria-labelledby="tool-quick-heading">
+<aside class="tool-quick" aria-labelledby="tool-quick-heading" data-season-find="quick-steps" data-season-find-edge="tr">
   <h2 id="tool-quick-heading" class="tool-quick__heading">{s.quickSteps}</h2>
   <ol class="tool-quick__steps">
     {guide.steps.map((step) => <li>{step.title}</li>)}

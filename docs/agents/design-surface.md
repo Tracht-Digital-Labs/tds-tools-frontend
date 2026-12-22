@@ -115,6 +115,9 @@ Easter Good Friday–Easter Monday, Halloween 24–31 Oct, by the visitor's own 
   no pointer. They show in the margins and gaps and never cover a control.
 - **The greeting** opens the catalogue's heading row (there is no hero); the hat sits on the logo, the footer's top
   edge carries the season; the magic word ignores keys typed into a tool's fields. Print hides all of it.
+- **A press in the season** (`mountSeasonPress`, also `.more-cta`, tds-shared ≥ 0.68.16, asked for: themed animations on a press):
+  a click on a button fills it briefly with the season's particles, behind its label and clipped to its shape, so
+  text stays in front. Hat and footer edge lie behind their host's letters.
 - `src/__tests__/seasons.test.ts` pins the wiring.
 
 ## Build CSS

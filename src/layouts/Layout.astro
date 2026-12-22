@@ -287,11 +287,13 @@ const jsonLdText = jsonLd ? serializeJsonLd(jsonLd) : null;
         the banner below; withdrawing deletes the ids. Tool inputs are never
         read — only `data-track` clicks, sections and page views. */}
     <script>
-      // The season's magic word (tds-shared seasons); does nothing outside a
-      // season and never counts keys typed into a tool's fields.
-      import { mountSeasonEggs } from "@tracht-digital-labs/tds-shared/seasons";
+      // The season's magic word and its burst on a button press (tds-shared
+      // seasons); both do nothing outside a season, and the word never counts
+      // keys typed into a tool's fields.
+      import { mountSeasonEggs, mountSeasonPress } from "@tracht-digital-labs/tds-shared/seasons";
 
       mountSeasonEggs();
+      mountSeasonPress({ also: ".more-cta" });
     </script>
     <script>
       import { startAnalytics } from "@tracht-digital-labs/tds-shared/analytics";

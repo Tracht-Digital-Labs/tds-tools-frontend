@@ -31,8 +31,8 @@ export const seoConfig = {
   blogUrl: "https://blog.tracht-digital.de",
   /** Verified contact channel. Safe to publish in schema. */
   email: "kontakt@tracht-digital.de",
-  /** Verified phone (WhatsApp). E.164-friendly formatting for schema. */
-  telephone: "+49 178 8224022",
+  /** The business line, as in the Impressum and the Google Business Profile. */
+  telephone: "+49 4151 8788264",
   /** Legal entity behind the brand. */
   legalName: "Julian Tracht",
   /** USt-IdNr. gemäß § 27a UStG — verified, matches the Impressum. */
@@ -69,7 +69,9 @@ export const seoConfig = {
     linkedin: "https://www.linkedin.com/in/julian-tracht/",
     xing: "https://www.xing.com/profile/Julian_Tracht073797",
     github: "https://github.com/Tracht-Digital-Labs",
-  } as { linkedin?: string; xing?: string; github?: string },
+    freelancermap: "https://www.freelancermap.de/profil/fullstack-entwickler-und-projektmanager",
+    google: "https://www.google.com/search?kgmid=/g/11lzbmp0c2",
+  } as { linkedin?: string; xing?: string; github?: string; freelancermap?: string; google?: string },
   /**
    * Default OG card, generated at build time by `src/pages/og/default.png.ts`.
    *

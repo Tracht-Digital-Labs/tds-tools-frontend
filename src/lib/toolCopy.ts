@@ -100,10 +100,10 @@ export const toolCopyEn: Record<string, ToolCopy> = {
     seoTitle: "Calculate travel costs from Schwarzenbek",
   },
   "etiketten-drucken": {
-    name: "Print Labels",
+    name: "Print Address Labels",
     description:
-      "Make your own label sheet: pick the grid, paste the addresses, print the PDF. Fits the common sheets and needs no installation at all.",
-    seoTitle: "Print labels | address stickers as a PDF",
+      "Print address labels on A4 sheets: pick a grid such as Avery 3475 or L7160, paste the addresses and print the PDF. Runs in the browser, no installation.",
+    seoTitle: "Print address labels | A4 label sheets as a PDF",
   },
   stundenzettel: {
     name: "Timesheet",

@@ -125,6 +125,8 @@ describe.runIf(hasLandingRepo)("the business identity", () => {
     // Both sibling properties describe the same business. A second
     // `#organization` id on a second origin describes a second business.
     const org = organizationSchema() as Record<string, unknown>;
+    expect(org.telephone).toBe("+49 4151 8788264");
+    expect(org.sameAs).toContain("https://www.google.com/search?kgmid=/g/11lzbmp0c2");
     expect(org["@id"]).toBe("https://tracht-digital.de/#organization");
   });
 

@@ -1,0 +1,1 @@
+import{t}from"./pwa.BgPl0ufR.js";document.getElementById(`offline-retry`)?.addEventListener(`click`,()=>location.reload());var e=document.getElementById(`offline-list`);e&&t(e,{english:!0,match:t=>t.includes(`/tools/`),linkClass:`link-underline`,itemClass:`py-2`,empty:document.getElementById(`offline-none`)});

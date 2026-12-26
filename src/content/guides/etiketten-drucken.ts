@@ -1,11 +1,11 @@
 import type { ToolGuideSet } from "~/lib/guides";
 
 const guide: ToolGuideSet = {
-  updatedAt: "2026-10-21",
+  updatedAt: "2026-12-26",
   de: {
     intro: [
       "Etikettenbogen sind billig, das Beschriften ist es nicht. Wer einmal versucht hat, dreißig Adressen in einer Textverarbeitung so auf ein Raster zu bringen, dass sie nach dem Druck auch auf den Aufklebern landen, kennt das Ergebnis: zwei verschwendete Bogen und eine Tabelle, die beim nächsten Mal niemand mehr wiederfindet.",
-      "Dieses Werkzeug erzeugt den Bogen als fertiges PDF. Raster wählen, Adressen einfügen, eine je Absatz —, und heraus kommt eine Datei, die ohne weitere Einstellung auf den Etikettenbogen passt. Die gängigen Formate von 24 bis 40 Etiketten je A4-Seite sind hinterlegt, samt der Ränder und Abstände, die das jeweilige Raster braucht.",
+      "Dieses Werkzeug erzeugt Adressaufkleber und andere Etiketten als fertiges PDF. Raster wählen, Adressen einfügen (eine je Absatz), und heraus kommt eine Datei, die ohne weitere Einstellung auf den Etikettenbogen passt. Fünf gängige Formate von 10 bis 40 Etiketten je A4-Seite sind hinterlegt, samt der Ränder und Abstände, die das jeweilige Raster braucht.",
       "Zwei Kleinigkeiten machen den Unterschied im Alltag. „Erstes benutztes Feld“ nimmt einen angebrochenen Bogen auf, sodass die ersten, schon abgezogenen Felder freibleiben. Und die Schnittlinien lassen sich zum Prüfen einblenden: einmal auf normalem Papier drucken, gegen den Etikettenbogen halten, und die Passgenauigkeit ist geklärt, bevor der teure Bogen durch den Drucker läuft.",
     ],
     useCases: [
@@ -52,6 +52,14 @@ const guide: ToolGuideSet = {
       "Der Bogen entsteht vollständig im Browser; die eingefügten Adressen werden weder übertragen noch gespeichert. Bei einer Empfängerliste ist das keine Formalie, sondern der Unterschied zwischen einer internen Arbeitsdatei und einer Kundenliste, die auf einem fremden Server gelandet ist.",
     faq: [
       {
+        q: "Welche Etikettenbogen passen?",
+        a: "Hinterlegt sind fünf Raster für A4: 24 Etiketten mit 70 × 37 mm (Avery 3475), 21 mit 63,5 × 38,1 mm (Avery L7160), 14 mit 99,1 × 38,1 mm (Avery L7163), 10 mit 105 × 57 mm (Avery 3483) und 40 mit 52,5 × 29,7 mm (Avery 3474). Bogen anderer Hersteller mit denselben Maßen passen ebenso.",
+      },
+      {
+        q: "Wie entsteht ein Bogen mit immer derselben Absenderadresse?",
+        a: "Die eigene Adresse einmal einfügen und „Dasselbe Etikett auf allen Feldern“ einschalten. Das PDF enthält sie dann auf jedem Feld des Bogens, beim Raster 70 × 37 mm also 24 Mal.",
+      },
+      {
         q: "Mein Etikettenbogen steht nicht in der Liste, was nun?",
         a: "Die Maße auf der Verpackung mit den angebotenen Rastern vergleichen; viele Hersteller verwenden identische Geometrien unter eigenen Nummern. Passt keines exakt, ist das nächstkleinere Raster meist noch brauchbar, weil der Text mittig auf dem Feld sitzt.",
       },
@@ -73,7 +81,7 @@ const guide: ToolGuideSet = {
   en: {
     intro: [
       "Label sheets are cheap; labelling them is not. Anyone who has tried to line up thirty addresses in a word processor so that they actually land on the stickers after printing knows the outcome: two wasted sheets and a table nobody can find again next time.",
-      "This tool produces the sheet as a finished PDF. You choose the grid, paste the addresses (one per paragraph) and get a file you print onto the label sheet with no further settings. The common formats from 24 to 40 labels per A4 page are built in, along with the margins and gaps each grid needs.",
+      "This tool produces the sheet as a finished PDF. You choose the grid, paste the addresses (one per paragraph) and get a file you print onto the label sheet with no further settings. Five common formats from 10 to 40 labels per A4 page are built in, along with the margins and gaps each grid needs.",
       "Two small things make the difference in daily use. “First slot to use” takes account of a partly used sheet, leaving the already-peeled slots empty. And the cutting guides can be shown for checking: print once on plain paper, hold it against the label sheet, and the alignment is settled before the expensive sheet goes through the printer.",
     ],
     useCases: [
@@ -119,6 +127,14 @@ const guide: ToolGuideSet = {
     privacy:
       "The sheet is produced entirely in your browser; the pasted addresses are neither transmitted nor stored. With a recipient list that is not a formality but the difference between an internal working file and a customer list that has ended up on somebody else's server.",
     faq: [
+      {
+        q: "Which label sheets fit?",
+        a: "Five A4 grids are built in: 24 labels of 70 × 37 mm (Avery 3475), 21 of 63.5 × 38.1 mm (Avery L7160), 14 of 99.1 × 38.1 mm (Avery L7163), 10 of 105 × 57 mm (Avery 3483) and 40 of 52.5 × 29.7 mm (Avery 3474). Sheets from other makers with the same measurements fit as well.",
+      },
+      {
+        q: "How do I fill a sheet with the same return address?",
+        a: "Paste your address once and switch on “Put the same label in every slot”. The PDF then carries it on each label of the sheet, which is 24 times on the 70 × 37 mm grid.",
+      },
       {
         q: "My label sheet is not in the list, what now?",
         a: "Compare the measurements on the packaging with the grids offered; many manufacturers use identical geometries under their own numbers. If none fits exactly, the next smaller grid is usually still usable, because the text sits centred on the slot.",

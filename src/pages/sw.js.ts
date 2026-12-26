@@ -16,7 +16,8 @@ export const GET: APIRoute = () =>
     buildServiceWorker({
       version: VERSION,
       offlinePages: { "/": "/offline", "/en/": "/en/offline" },
-      exclude: ["/og/", "/sitemap", "/llms.txt", "/tools-catalog.json", "/tds-runtime.json"],
+      // Cards are visitors' pages and change or vanish at any time (no-store).
+      exclude: ["/og/", "/sitemap", "/llms.txt", "/tools-catalog.json", "/tds-runtime.json", "/karte/", "/en/karte/"],
       maxPages: 40,
     }),
     { headers: SW_HEADERS },

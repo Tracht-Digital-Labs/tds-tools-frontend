@@ -157,6 +157,12 @@ export const toolCopyEn: Record<string, ToolCopy> = {
       "Design a business card in the browser: accent colour, surface, corners, shadow and layout, with a live preview. PNG download at 85 × 55 mm, 300 dpi.",
     seoTitle: "Business Card Designer | design and download as PNG",
   },
+  "digitale-visitenkarte": {
+    name: "Digital Business Card",
+    description:
+      "A business card page of your own: contact, links and profiles at an address you choose, with a QR code and a contact download. Saving needs Premium.",
+    seoTitle: "Digital business card with your own address and QR code",
+  },
   "designsystem-studio": {
     name: "Design System Studio",
     description:

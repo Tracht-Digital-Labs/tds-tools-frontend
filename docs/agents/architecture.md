@@ -27,6 +27,20 @@ download on this server after asking `GET /tools/studio/access` with the visitor
 premium formats are refused server-side; an unreachable API means the default policy and no
 premium (fail closed). POST only, never page-cached. `studioExport.test.ts` pins the mounting.
 
+## Digitale Visitenkarte (`/karte/<address>`, `/en/karte/<address>`, `/karte/<address>.vcf`)
+
+- A visitor's page, not site content. The page reads `GET /tools/card` (public, no site key) at request
+  time and renders the pack's own `cardpage/CardPage.tsx`, the same component as the editor preview.
+- **Status and headers are set in the PAGE** (`respondToCard`, `src/lib/cardPage.ts`): `no-store`
+  (the page cache stores nothing with it) and `X-Robots-Tag: noindex`. A component's frontmatter runs
+  after the response has started; setting them there left a card stored with `200`.
+- Not in the sitemap, excluded from the service worker. Not disallowed in robots.txt on purpose: a
+  crawler has to fetch the page to see its `noindex`.
+- The QR code is drawn in the browser (`CardQr.tsx`, `qrcode`, `client:idle`: an empty island has no
+  box for `client:visible` to intersect). Styles: `styles/global/cardpage.css` (the pack ships none).
+- The tool itself is login-only, not behind the premium gate: an owner whose subscription ended must
+  still reach the editor to delete the card. Saving is premium, enforced by `tds-ext-tools-pkg`.
+
 ## Catalog = manifest defaults + admin overrides
 
 `src/lib/catalog.ts` fetches `GET /tools/catalog` (served by `tds-ext-tools-pkg`) and merges enabled,

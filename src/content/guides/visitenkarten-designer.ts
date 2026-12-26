@@ -89,7 +89,7 @@ const guide: ToolGuideSet = {
         a: "Nein. Da nichts gespeichert und nichts gesendet wird, ist die Seite nach dem Neuladen wieder im Ausgangszustand. Der Entwurf gehört also heruntergeladen, bevor der Tab zugeht.",
       },
     ],
-    related: ["qr-code-generator", "bild-komprimieren"],
+    related: ["digitale-visitenkarte", "qr-code-generator", "bild-komprimieren"],
   },
   en: {
     intro: [
@@ -165,7 +165,7 @@ const guide: ToolGuideSet = {
         a: "No. Since nothing is stored and nothing is sent, the page is back to its starting state after a reload. Download the draft before you close the tab.",
       },
     ],
-    related: ["qr-code-generator", "bild-komprimieren"],
+    related: ["digitale-visitenkarte", "qr-code-generator", "bild-komprimieren"],
   },
 };
 

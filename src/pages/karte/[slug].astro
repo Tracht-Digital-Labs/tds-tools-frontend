@@ -1,0 +1,12 @@
+---
+import CardPageView from "~/components/CardPageView.astro";
+import { lookupCard, respondToCard } from "~/lib/cardPage";
+
+export const prerender = false;
+
+const slug = (Astro.params.slug ?? "").toLowerCase();
+const found = await lookupCard(slug);
+respondToCard(Astro.response, found);
+---
+
+<CardPageView lang="de" slug={slug} found={found} />

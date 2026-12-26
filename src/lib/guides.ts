@@ -21,6 +21,7 @@ import barrierefreiheitserklaerungGenerator from "~/content/guides/barrierefreih
 import kiKennzeichnungBilder from "~/content/guides/ki-kennzeichnung-bilder";
 import visitenkartenDesigner from "~/content/guides/visitenkarten-designer";
 import designsystemStudio from "~/content/guides/designsystem-studio";
+import digitaleVisitenkarte from "~/content/guides/digitale-visitenkarte";
 
 /**
  * The long-form guide rendered under each tool.
@@ -101,6 +102,7 @@ export const guides: Record<string, ToolGuideSet> = {
   "ki-kennzeichnung-bilder": kiKennzeichnungBilder,
   "visitenkarten-designer": visitenkartenDesigner,
   "designsystem-studio": designsystemStudio,
+  "digitale-visitenkarte": digitaleVisitenkarte,
 };
 
 /**

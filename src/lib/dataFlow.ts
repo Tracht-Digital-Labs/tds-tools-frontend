@@ -22,6 +22,10 @@ export const ONLINE_TOOLS: Readonly<Record<string, Record<Lang, string>>> = {
     de: "Gestaltet wird im Browser, den Export baut aber der Server dieser Website. Dafür wird der aktuelle Entwurf übertragen und danach nicht aufbewahrt. Projekte speichert der Server nur für Premium-Konten und nur nach einem Klick auf „Speichern“.",
     en: "Designing happens in the browser, but this site's server builds the export. The current draft is sent for that and not kept afterwards. The server stores projects only for premium accounts and only after a click on “Save”.",
   },
+  "digitale-visitenkarte": {
+    de: "Die Karte soll für andere erreichbar sein, deshalb speichert der Server sie nach einem Klick auf „Speichern“, nur für Premium-Konten. Öffentlich ist sie nur, solange das Abo läuft; löschen lässt sie sich jederzeit.",
+    en: "The card is meant to be reachable by others, so the server stores it after a click on “Save”, for premium accounts only. It is public only while the subscription runs and can be deleted at any time.",
+  },
 };
 
 /** Whether a tool keeps everything on the device. */

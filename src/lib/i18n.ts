@@ -234,7 +234,7 @@ export const copy = {
       },
       {
         q: "Werden Dateien oder Eingaben hochgeladen oder gespeichert?",
-        a: "Nein. Dateien und Eingaben werden im Browser verarbeitet und weder hochgeladen noch gespeichert, auch nicht im Browser-Speicher. Eine Verbindung brauchen nur der Anfahrtskosten-Rechner für die Route und das Designsystem-Studio für Website-Analyse und Export. Was dabei übertragen wird, steht unter der Werkzeugliste und im Ratgeber des Werkzeugs.",
+        a: "Nein. Dateien und Eingaben werden im Browser verarbeitet und weder hochgeladen noch gespeichert, auch nicht im Browser-Speicher. Eine Verbindung brauchen nur der Anfahrtskosten-Rechner für die Route, das Designsystem-Studio für Website-Analyse und Export und die digitale Visitenkarte, die gespeichert wird, damit andere sie aufrufen können. Was dabei übertragen wird, steht unter der Werkzeugliste und im Ratgeber des Werkzeugs.",
       },
       {
         q: "Muss etwas installiert werden?",
@@ -355,7 +355,7 @@ export const copy = {
       },
       {
         q: "Are files or inputs uploaded or stored?",
-        a: "No. Files and inputs are processed in the browser and neither uploaded nor stored, not even in browser storage. Only the Travel Cost Calculator needs a connection, for the route, and the Design System Studio, for website analysis and export. What is sent then is listed below the tools and in each tool's guide.",
+        a: "No. Files and inputs are processed in the browser and neither uploaded nor stored, not even in browser storage. Only the Travel Cost Calculator needs a connection, for the route, the Design System Studio, for website analysis and export, and the Digital Business Card, which is stored so that others can open it. What is sent then is listed below the tools and in each tool's guide.",
       },
       {
         q: "Is there anything to install?",

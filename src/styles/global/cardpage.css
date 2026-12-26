@@ -1,0 +1,290 @@
+/* ---- Digitale Visitenkarte (2026-12-26) ----
+   The `cardpage*` classes of tds-tool-businesscard's `CardPage.tsx`, styled
+   here because a pack ships no CSS. The same rules serve the public page
+   (`.cardpage-host`, /karte/<address>) and the editor preview
+   (`.cardpage-preview`), so the preview cannot differ from the card.
+
+   The bento of the Tracht Digital card on the landing page: tiles of different
+   sizes, told apart by fill, never by a line. Container queries, not media
+   queries: the preview sits in a narrow column on a wide screen. Two themes,
+   both in the brand palette; the user picks one, never a colour. */
+.cardpage-host,
+.cardpage-preview {
+  container: cardpage / inline-size;
+}
+.cardpage-host {
+  max-width: 64rem;
+}
+/* The editor sits on the tool's white panel, the tiles are white too: the
+   preview gets the page's own ground back so the tiles stand out as on /karte. */
+.cardpage-preview {
+  padding: 1rem;
+  border-radius: var(--tds-radius-xl);
+  background: var(--color-paper);
+}
+
+.cardpage {
+  --cardpage-plate: var(--color-surface-navy);
+  --cardpage-feature: var(--color-surface-navy);
+  --cardpage-save: var(--color-accent);
+  display: grid;
+  gap: 1.75rem;
+}
+.cardpage--bordeaux {
+  --cardpage-plate: var(--color-accent);
+  --cardpage-feature: var(--color-accent);
+  --cardpage-save: var(--color-surface-navy);
+}
+@container cardpage (min-width: 46rem) {
+  .cardpage {
+    grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 2.5rem;
+  }
+  .cardpage__legal {
+    grid-column: 1 / -1;
+  }
+}
+
+/* The plate: a printed card, 85 × 55 mm, in the theme's colour. */
+.cardpage__plate {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  aspect-ratio: 85 / 55;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--tds-radius-2xl);
+  background: var(--cardpage-plate);
+  color: #fff;
+}
+@container cardpage (max-width: 22rem) {
+  .cardpage__plate {
+    aspect-ratio: auto;
+  }
+}
+.cardpage__company {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: color-mix(in srgb, #fff 80%, transparent);
+}
+.cardpage__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 6cqi, 2.25rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #fff;
+  overflow-wrap: anywhere;
+}
+.cardpage__role {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  color: color-mix(in srgb, #fff 82%, transparent);
+}
+.cardpage__plate-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cardpage__bar {
+  margin: 0;
+}
+.cardpage__place {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: color-mix(in srgb, #fff 78%, transparent);
+}
+.cardpage__bio {
+  margin: 1.25rem 0 0;
+  line-height: 1.65;
+  color: var(--color-ink);
+}
+
+/* QR code and share button only: the code says what it is for. */
+.cardpage__qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: var(--tds-radius-xl);
+  background: var(--color-soft);
+}
+.cardpage__qr-code {
+  display: block;
+  width: 10rem;
+  height: 10rem;
+  padding: 0.625rem;
+  box-sizing: border-box;
+  border-radius: var(--tds-radius-lg);
+  /* White in both themes: the code is black on transparent. */
+  background: #fff;
+}
+
+/* ---- The bento ---- */
+.cardpage__group + .cardpage__group {
+  margin-top: 1.75rem;
+}
+.cardpage__group-title {
+  margin: 0 0 0.625rem;
+  color: var(--color-muted);
+}
+.cardpage__bento {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cardpage__cell {
+  display: grid;
+  min-width: 0;
+}
+.cardpage__bento--contact {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.cardpage__bento--contact[data-count="1"] {
+  grid-template-columns: minmax(0, 1fr);
+}
+.cardpage__bento--contact[data-count="2"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cardpage__bento--contact[data-count="3"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.cardpage__cell--save {
+  grid-column: 1 / -1;
+}
+.cardpage__bento--links,
+.cardpage__bento--profiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.cardpage__cell--website {
+  grid-row: span 2;
+}
+/* A 320px phone: half a row is too narrow for a link's name. */
+@container cardpage (max-width: 22rem) {
+  .cardpage__bento--links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cardpage__cell--website {
+    grid-row: auto;
+  }
+}
+
+.cardpage__tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 5.5rem;
+  padding: 0.875rem;
+  border-radius: var(--tds-radius-xl);
+  background: var(--color-card);
+  color: var(--color-black);
+  text-decoration: none;
+  transition:
+    background-color 200ms ease-out,
+    translate 160ms ease-out;
+}
+.cardpage__tile:hover,
+.cardpage__tile:focus-visible {
+  translate: 0 -2px;
+  background: color-mix(in srgb, var(--color-accent) 9%, var(--color-card));
+}
+.cardpage__tile:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cardpage__tile:hover,
+  .cardpage__tile:focus-visible {
+    translate: none;
+  }
+}
+.cardpage__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--tds-radius-lg);
+  background: color-mix(in srgb, var(--color-accent) 11%, transparent);
+  color: var(--color-accent);
+}
+.cardpage__label {
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.25;
+  overflow-wrap: break-word;
+}
+
+/* Saving the contact: the one filled action, a whole row wide. */
+.cardpage__tile--save {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.875rem;
+  min-height: 4.5rem;
+  background: var(--cardpage-save);
+  color: #fff;
+  font-size: 1.0625rem;
+}
+.cardpage__tile--save:hover,
+.cardpage__tile--save:focus-visible {
+  background: color-mix(in srgb, #000 18%, var(--cardpage-save));
+}
+/* The website: tall and filled beside the other links. */
+.cardpage__tile--feature {
+  background: var(--cardpage-feature);
+  color: #fff;
+}
+.cardpage__tile--feature:hover,
+.cardpage__tile--feature:focus-visible {
+  background: color-mix(in srgb, #000 18%, var(--cardpage-feature));
+}
+.cardpage__tile--save .cardpage__icon,
+.cardpage__tile--feature .cardpage__icon {
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  color: inherit;
+}
+
+/* The ways to reach the person: squares, icon over a short word. */
+.cardpage__bento--contact .cardpage__tile:not(.cardpage__tile--save) {
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 0.25rem;
+  text-align: center;
+}
+.cardpage__bento--contact .cardpage__tile:not(.cardpage__tile--save) .cardpage__label {
+  font-size: 0.8125rem;
+}
+@container cardpage (min-width: 24rem) {
+  .cardpage__bento--contact .cardpage__tile:not(.cardpage__tile--save) {
+    aspect-ratio: 1;
+  }
+}
+@container cardpage (min-width: 40rem) {
+  .cardpage__bento {
+    gap: 0.625rem;
+  }
+}
+
+.cardpage__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: 0.875rem;
+}
+.cardpage__legal a {
+  color: var(--color-muted);
+}

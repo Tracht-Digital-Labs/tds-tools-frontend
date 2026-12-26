@@ -1,0 +1,64 @@
+---
+import CardPage from "@tracht-digital-labs/tds-tool-businesscard/cardpage/CardPage.tsx";
+import Layout from "~/layouts/Layout.astro";
+import CardQr from "~/components/CardQr";
+import { cardPath, cardVcardPath, type CardLookup } from "~/lib/cardPage";
+import { site } from "~/lib/site";
+import { seoConfig, type Lang } from "~/lib/seo";
+
+/**
+ * The public digital business card, /karte/<address> and /en/karte/<address>.
+ * Rendered on the server with the pack's own component, so the editor preview
+ * and this page cannot differ. A visitor's card, not site content: never
+ * cached, never indexed, kept out of the sitemap and the service worker.
+ *
+ * The page does the lookup and sets status and headers (`respondToCard`):
+ * by the time a component's frontmatter runs, the response has started.
+ */
+interface Props {
+  lang: Lang;
+  slug: string;
+  found: CardLookup;
+}
+
+const { lang, slug, found } = Astro.props;
+
+const ui = {
+  de: {
+    eyebrow: "Digitale Visitenkarte",
+    missing: "Diese Visitenkarte gibt es nicht oder nicht mehr.",
+    unavailable: "Die Visitenkarte ist gerade nicht erreichbar. Bitte später noch einmal versuchen.",
+    reportSubject: "Visitenkarte melden",
+  },
+  en: {
+    eyebrow: "Digital business card",
+    missing: "This business card does not exist or no longer exists.",
+    unavailable: "The business card cannot be reached right now. Please try again later.",
+    reportSubject: "Report a business card",
+  },
+}[lang];
+
+const url = `${site.origin}${cardPath(slug, lang)}`;
+const report = `mailto:${seoConfig.email}?subject=${encodeURIComponent(`${ui.reportSubject}: /karte/${slug}`)}`;
+const title = found.state === "found" ? `${found.card.name} | ${ui.eyebrow}` : ui.eyebrow;
+const description = found.state === "found" ? [found.card.role, found.card.company].filter(Boolean).join(", ") || found.card.name : ui.missing;
+---
+
+<Layout title={title} description={description} lang={lang} canonical={url} noindex>
+  <main id="main" class="tds-page tds-shell py-10">
+    <div class="cardpage-host">
+    {
+      found.state === "found" ? (
+        <CardPage card={found.card} lang={lang} vcardHref={cardVcardPath(slug)} reportHref={report}>
+          <Fragment slot="qr">
+            {/* idle, not visible: an empty island has no box to intersect. */}
+            <CardQr client:idle url={url} lang={lang} />
+          </Fragment>
+        </CardPage>
+      ) : (
+        <p class="tds-alert tds-alert--warning">{found.state === "missing" ? ui.missing : ui.unavailable}</p>
+      )
+    }
+    </div>
+  </main>
+</Layout>

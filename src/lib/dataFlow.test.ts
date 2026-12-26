@@ -21,6 +21,7 @@ const KNOWN: Record<string, string> = {
   "tds-tool-devkit/src/studio/exportRoute.ts": "designsystem-studio",
   // Names localStorage only to say the studio does not use it.
   "tds-tool-devkit/islands/studio/Studio.tsx": "designsystem-studio",
+  "tds-tool-businesscard/src/cardpage/api.ts": "digitale-visitenkarte",
 };
 
 function sourceFiles(dir: string): string[] {
@@ -58,6 +59,7 @@ describe("which tools send anything off the device (2026-12-16)", () => {
     const names: Record<string, { de: string; en: string }> = {
       "anfahrtskosten-rechner": { de: "Anfahrtskosten-Rechner", en: "Travel Cost Calculator" },
       "designsystem-studio": { de: "Designsystem-Studio", en: "Design System Studio" },
+      "digitale-visitenkarte": { de: "digitale Visitenkarte", en: "Digital Business Card" },
     };
     expect(Object.keys(names).sort()).toEqual(Object.keys(ONLINE_TOOLS).sort());
     for (const lang of ["de", "en"] as const) {

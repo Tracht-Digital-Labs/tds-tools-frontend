@@ -85,6 +85,7 @@ export const TOOL_OFFERS: Record<string, OfferId> = {
   "bilder-zu-pdf": "filing",
   "datenschutzerklaerung-generator": "legalPages",
   "designsystem-studio": "webPresence",
+  "digitale-visitenkarte": "webPresence",
   "etiketten-drucken": "processes",
   "impressum-generator": "legalPages",
   "json-formatter": "tailored",

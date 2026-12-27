@@ -68,7 +68,7 @@ const guide: ToolGuideSet = {
         a: "Nur grob. Zeilenumbrüche bleiben meist stehen, Spalten und Tabellen dagegen werden zu fortlaufendem Text. Für tabellarische Vorlagen ist deshalb etwas Nacharbeit einzuplanen.",
       },
     ],
-    related: ["bild-komprimieren", "pdf-zu-bildern"],
+    related: ["bild-komprimieren", "pdf-zu-bildern", "texte-vergleichen"],
   },
   en: {
     intro: [
@@ -136,7 +136,7 @@ const guide: ToolGuideSet = {
         a: "Only roughly. Line breaks usually survive, while columns and tables become running text. For tabular material, plan for some rework.",
       },
     ],
-    related: ["bild-komprimieren", "pdf-zu-bildern"],
+    related: ["bild-komprimieren", "pdf-zu-bildern", "texte-vergleichen"],
   },
 };
 

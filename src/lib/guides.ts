@@ -22,6 +22,7 @@ import kiKennzeichnungBilder from "~/content/guides/ki-kennzeichnung-bilder";
 import visitenkartenDesigner from "~/content/guides/visitenkarten-designer";
 import designsystemStudio from "~/content/guides/designsystem-studio";
 import digitaleVisitenkarte from "~/content/guides/digitale-visitenkarte";
+import texteVergleichen from "~/content/guides/texte-vergleichen";
 
 /**
  * The long-form guide rendered under each tool.
@@ -103,6 +104,7 @@ export const guides: Record<string, ToolGuideSet> = {
   "visitenkarten-designer": visitenkartenDesigner,
   "designsystem-studio": designsystemStudio,
   "digitale-visitenkarte": digitaleVisitenkarte,
+  "texte-vergleichen": texteVergleichen,
 };
 
 /**

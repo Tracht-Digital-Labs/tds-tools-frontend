@@ -76,7 +76,7 @@ const guide: ToolGuideSet = {
         a: "Nein, nur die Darstellung. Einrückungen und Zeilenumbrüche sind in JSON bedeutungslos; Werte, Reihenfolge und Struktur bleiben unangetastet.",
       },
     ],
-    related: ["kontrast-checker", "passwort-generator"],
+    related: ["kontrast-checker", "passwort-generator", "texte-vergleichen"],
   },
   en: {
     intro: [
@@ -152,7 +152,7 @@ const guide: ToolGuideSet = {
         a: "No, only the presentation. Indentation and line breaks carry no meaning in JSON; values, order and structure are left untouched.",
       },
     ],
-    related: ["kontrast-checker", "passwort-generator"],
+    related: ["kontrast-checker", "passwort-generator", "texte-vergleichen"],
   },
 };
 

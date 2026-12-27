@@ -41,6 +41,12 @@ export const toolCopyEn: Record<string, ToolCopy> = {
       "Free UTM generator and builder: create trackable campaign links with utm_source, utm_medium and utm_campaign for Google Analytics. In your browser.",
     seoTitle: "UTM Generator | build UTM links for free",
   },
+  "texte-vergleichen": {
+    name: "Compare Texts",
+    description:
+      "Compare two texts and find the differences: paste text or code or open two PDFs and see every changed word. Free, in your browser, nothing is uploaded.",
+    seoTitle: "Compare Texts | find differences, PDF included",
+  },
   "json-formatter": {
     name: "JSON Formatter & Validator",
     description:

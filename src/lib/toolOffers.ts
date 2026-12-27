@@ -98,6 +98,7 @@ export const TOOL_OFFERS: Record<string, OfferId> = {
   "pdf-zu-bildern": "filing",
   "qr-code-generator": "businessProfile",
   stundenzettel: "processes",
+  "texte-vergleichen": "filing",
   texterkennung: "filing",
   "utm-link-generator": "seo",
   "visitenkarten-designer": "webPresence",

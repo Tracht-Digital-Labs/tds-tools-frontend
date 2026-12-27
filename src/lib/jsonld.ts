@@ -27,7 +27,8 @@ type WithContext<T extends Record<string, unknown> = Record<string, unknown>> =
  * would describe a second business.
  */
 export const ORG_ID = `${seoConfig.mainUrl}/#organization`;
-export const PERSON_ID = `${seoConfig.mainUrl}/#person`;
+/** The Person node the portfolio site declares; the main site and the Ratgeber use the same id. */
+export const PERSON_ID = "https://freelance.tracht-digital.de/#julian";
 export const WEBSITE_ID = `${seoConfig.url}/#website`;
 
 /** The founder, referenced by the organization node. */

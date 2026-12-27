@@ -126,6 +126,7 @@ describe.runIf(hasLandingRepo)("the business identity", () => {
     // `#organization` id on a second origin describes a second business.
     const org = organizationSchema() as Record<string, unknown>;
     expect(org.telephone).toBe("+49 4151 8788264");
+    expect(org.founder).toEqual({ "@id": "https://freelance.tracht-digital.de/#julian" });
     expect(org.sameAs).toContain("https://www.google.com/search?kgmid=/g/11lzbmp0c2");
     expect(org["@id"]).toBe("https://tracht-digital.de/#organization");
   });

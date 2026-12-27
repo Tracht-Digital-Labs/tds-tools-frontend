@@ -93,7 +93,7 @@ jobs:
             echo "::error title=Dev server never came up::the accessibility audit had nothing to audit"
             exit 1
           }
-          npm run audit:a11y -- http://localhost:4321 / /en/ /tools/anfahrtskosten-rechner /tools/barrierefreiheitserklaerung-generator /tools/bild-komprimieren /tools/bilder-zu-pdf /tools/datenschutzerklaerung-generator /tools/designsystem-studio /tools/etiketten-drucken /tools/impressum-generator /tools/json-formatter /tools/ki-kennzeichnung-bilder /tools/kontrast-checker /tools/passwort-generator /tools/pdf-komprimieren /tools/pdf-wasserzeichen /tools/pdf-werkzeuge /tools/pdf-zu-bildern /tools/qr-code-generator /tools/stundenzettel /tools/texte-vergleichen /tools/texterkennung /tools/utm-link-generator /tools/visitenkarten-designer --widths 1280,390
+          npm run audit:a11y -- http://localhost:4321 / /en/ /tools/anfahrtskosten-rechner /tools/barrierefreiheitserklaerung-generator /tools/bild-auf-bearbeitung-pruefen /tools/bild-komprimieren /tools/bilder-zu-pdf /tools/datenschutzerklaerung-generator /tools/designsystem-studio /tools/etiketten-drucken /tools/impressum-generator /tools/json-formatter /tools/ki-kennzeichnung-bilder /tools/kontrast-checker /tools/passwort-generator /tools/pdf-komprimieren /tools/pdf-wasserzeichen /tools/pdf-werkzeuge /tools/pdf-zu-bildern /tools/qr-code-generator /tools/stundenzettel /tools/texte-vergleichen /tools/texterkennung /tools/utm-link-generator /tools/visitenkarten-designer --widths 1280,390
 
       - name: Configure demo mode
         if: ${{ inputs.publish_branch != '' }}

@@ -81,6 +81,7 @@ export type OfferId = keyof typeof offers;
 export const TOOL_OFFERS: Record<string, OfferId> = {
   "anfahrtskosten-rechner": "invoicing",
   "barrierefreiheitserklaerung-generator": "accessibilityStatement",
+  "bild-auf-bearbeitung-pruefen": "aiWorkshop",
   "bild-komprimieren": "speed",
   "bilder-zu-pdf": "filing",
   "datenschutzerklaerung-generator": "legalPages",

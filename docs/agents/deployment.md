@@ -3,9 +3,9 @@
 ## Workflows
 
 - `ci.yml` is the PR gate; `_build.yml` runs type-check, `lint:primitives`, `test:run` and build.
-- **Deploy: `release.yml` only, on manual dispatch** → orphan `release` branch + `DEPLOY_WEBHOOK_URL`.
+- **Deploy: `release.yml`, on every push to `main` or by dispatch** → orphan `release` branch + `DEPLOY_WEBHOOK_URL`.
 - **There is no `dev.yml`.** The release tree is a Node application; deploying onto a host still configured for
-  static serving takes the site down, so a deploy must never be a side effect of a push to `main`.
+  static serving takes the site down, so configure a new host before pointing the webhook at it.
 - **Caveat:** every `tds-tool-*` pack's auto-release (on each push to its `main`) runs
   `gh workflow run release.yml` against this repo, i.e. a **production deploy** of this site. A docs-only
   pack commit avoids it with `[skip ci]`. (`tds-ext-tools-pkg` dispatches the admin product's `dev.yml`

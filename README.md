@@ -189,15 +189,14 @@ konfiguriert aber nur die Laufzeit.
 
 ## Deploy
 
-**Manual dispatch only** (`release.yml`, prod config → the orphan `release`
-branch + `DEPLOY_WEBHOOK_URL`). It stopped running on every push to `main` on
-2026-08-24: the release tree is a Node application now (`app.cjs`, `server/`,
-`client/`, a prebuilt `node_modules/`), and deploying it onto a host still
-configured for static serving takes the site down on every path. A deploy is a
-decision, not a side effect of a push.
+**Every push to `main`** (`release.yml`, prod config → the orphan `release`
+branch + `DEPLOY_WEBHOOK_URL`), docs-only pushes excepted. Checks run first; a
+failure publishes nothing. The release tree is a Node application (`app.cjs`,
+`server/`, `client/`, a prebuilt `node_modules/`): configure a new host for it
+before pointing the webhook there.
 
 A `@latest` publish of a dependency (`tds-tools-contract-pkg` / `tds-tool-*`)
-still dispatches it — those releases are themselves deliberate. Content does not
+also dispatches it. Content does not
 need a deploy at all: a tool's copy and guide are edited in the panel and go
 live by rebuilding that page's cache. Point `tools.tracht-digital.de` at the
 `release` branch. See `TOOLS-PLATFORM.md` + `AGENTS.md`.

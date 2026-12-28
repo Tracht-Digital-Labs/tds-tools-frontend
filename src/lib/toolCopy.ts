@@ -41,6 +41,12 @@ export const toolCopyEn: Record<string, ToolCopy> = {
       "Free UTM generator and builder: create trackable campaign links with utm_source, utm_medium and utm_campaign for Google Analytics. In your browser.",
     seoTitle: "UTM Generator | build UTM links for free",
   },
+  "bild-auf-bearbeitung-pruefen": {
+    name: "Check an Image for Edits",
+    description:
+      "Check whether an image was edited or made with AI: reads Content Credentials, XMP and EXIF from JPEG, PNG and WebP. Free, nothing is uploaded.",
+    seoTitle: "Check an Image for Edits and AI, free",
+  },
   "texte-vergleichen": {
     name: "Compare Texts",
     description:

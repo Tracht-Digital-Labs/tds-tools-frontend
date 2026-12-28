@@ -97,7 +97,7 @@ const guide: ToolGuideSet = {
         a: "Nein. Beim Neuzeichnen im Browser gehen die EXIF-Daten verloren, also auch GPS-Koordinaten und Kameramodell. Für Bilder im Internet ist das ein Vorteil, wer die Angaben braucht, bewahrt das Original auf.",
       },
     ],
-    related: ["pdf-komprimieren", "bilder-zu-pdf", "pdf-werkzeuge", "ki-kennzeichnung-bilder"],
+    related: ["pdf-komprimieren", "bilder-zu-pdf", "pdf-werkzeuge", "ki-kennzeichnung-bilder", "bild-auf-bearbeitung-pruefen"],
   },
   en: {
     intro: [
@@ -194,7 +194,7 @@ const guide: ToolGuideSet = {
         a: "No. Redrawing in the browser discards the EXIF data, including GPS coordinates and camera model. For images destined for the internet that is an advantage, if you need the values, keep the original.",
       },
     ],
-    related: ["pdf-komprimieren", "bilder-zu-pdf", "pdf-werkzeuge", "ki-kennzeichnung-bilder"],
+    related: ["pdf-komprimieren", "bilder-zu-pdf", "pdf-werkzeuge", "ki-kennzeichnung-bilder", "bild-auf-bearbeitung-pruefen"],
   },
 };
 

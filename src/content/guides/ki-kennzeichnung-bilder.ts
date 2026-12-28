@@ -81,7 +81,7 @@ const guide: ToolGuideSet = {
         a: "Der Vermerk in der Datei lässt sich mit einem Metadatenwerkzeug löschen, und die Plakette lässt sich wegschneiden oder überdecken. Eine fälschungssichere Herkunft ist etwas anderes und braucht kryptografisch signierte Daten. Für die Offenlegung gegenüber dem eigenen Publikum ist diese Kennzeichnung dennoch das, was verlangt ist.",
       },
     ],
-    related: ["bild-komprimieren", "datenschutzerklaerung-generator"],
+    related: ["bild-auf-bearbeitung-pruefen", "bild-komprimieren", "datenschutzerklaerung-generator"],
   },
   en: {
     intro: [
@@ -162,7 +162,7 @@ const guide: ToolGuideSet = {
         a: "The note in the file can be deleted with a metadata tool, and the badge can be cropped off or painted over. Tamper-proof provenance is a different thing and needs cryptographically signed data. For disclosure to your own audience, this labelling is nonetheless what is being asked for.",
       },
     ],
-    related: ["bild-komprimieren", "datenschutzerklaerung-generator"],
+    related: ["bild-auf-bearbeitung-pruefen", "bild-komprimieren", "datenschutzerklaerung-generator"],
   },
 };
 

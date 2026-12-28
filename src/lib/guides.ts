@@ -23,6 +23,7 @@ import visitenkartenDesigner from "~/content/guides/visitenkarten-designer";
 import designsystemStudio from "~/content/guides/designsystem-studio";
 import digitaleVisitenkarte from "~/content/guides/digitale-visitenkarte";
 import texteVergleichen from "~/content/guides/texte-vergleichen";
+import bildAufBearbeitungPruefen from "~/content/guides/bild-auf-bearbeitung-pruefen";
 
 /**
  * The long-form guide rendered under each tool.
@@ -105,6 +106,7 @@ export const guides: Record<string, ToolGuideSet> = {
   "designsystem-studio": designsystemStudio,
   "digitale-visitenkarte": digitaleVisitenkarte,
   "texte-vergleichen": texteVergleichen,
+  "bild-auf-bearbeitung-pruefen": bildAufBearbeitungPruefen,
 };
 
 /**

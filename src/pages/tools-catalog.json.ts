@@ -36,6 +36,7 @@ export const GET: APIRoute = () =>
         generatedAt: new Date().toISOString(),
         tools: composed.tools.map((t) => ({
           id: t.id,
+          slug: t.slug,
           name: t.name,
           category: t.category,
           requires_login_default: t.requiresLoginDefault ?? false,

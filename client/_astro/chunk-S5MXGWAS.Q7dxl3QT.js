@@ -1,0 +1,1 @@
+import{t}from"./jsx-runtime.BbHkMMZo.js";var e=t();function n({tone:t=`danger`,children:n,className:r}){if(n==null||n===!1||n===``)return null;let i=t===`danger`;return e.jsx(`p`,{className:`tds-alert${t===`neutral`?``:` tds-alert--${t}`} tds-appear${r?` ${r}`:``}`,role:i?`alert`:`status`,children:n})}export{n as t};

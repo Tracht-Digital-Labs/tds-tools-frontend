@@ -1,0 +1,221 @@
+{
+  "generatedAt": "2026-12-29T00:29:10.935Z",
+  "tools": [
+    {
+      "id": "etiketten-drucken",
+      "slug": "etiketten-drucken",
+      "name": "Adressaufkleber und Etiketten drucken",
+      "category": "business",
+      "requires_login_default": false,
+      "premium_default": true,
+      "price_cents_default": 500
+    },
+    {
+      "id": "anfahrtskosten",
+      "slug": "anfahrtskosten-rechner",
+      "name": "Anfahrtskosten-Rechner",
+      "category": "business",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "stundenzettel",
+      "slug": "stundenzettel",
+      "name": "Stundenzettel",
+      "category": "business",
+      "requires_login_default": false,
+      "premium_default": true,
+      "price_cents_default": 500
+    },
+    {
+      "id": "accessibility-statement-generator",
+      "slug": "barrierefreiheitserklaerung-generator",
+      "name": "Barrierefreiheitserklärung-Generator",
+      "category": "compliance",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "privacy-policy-generator",
+      "slug": "datenschutzerklaerung-generator",
+      "name": "Datenschutzerklärung-Generator",
+      "category": "compliance",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "imprint-generator",
+      "slug": "impressum-generator",
+      "name": "Impressum-Generator",
+      "category": "compliance",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "ai-image-badge",
+      "slug": "ki-kennzeichnung-bilder",
+      "name": "KI-Kennzeichnung für Bilder",
+      "category": "compliance",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "text-compare",
+      "slug": "texte-vergleichen",
+      "name": "Texte vergleichen",
+      "category": "content",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "texterkennung",
+      "slug": "texterkennung",
+      "name": "Texterkennung (OCR)",
+      "category": "content",
+      "requires_login_default": false,
+      "premium_default": true,
+      "price_cents_default": 500
+    },
+    {
+      "id": "design-system-studio",
+      "slug": "designsystem-studio",
+      "name": "Designsystem-Studio",
+      "category": "design",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "contrast-checker",
+      "slug": "kontrast-checker",
+      "name": "Farb-Kontrast-Checker (WCAG)",
+      "category": "design",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "json-formatter",
+      "slug": "json-formatter",
+      "name": "JSON-Formatter & -Validator",
+      "category": "developer",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "digital-businesscard",
+      "slug": "digitale-visitenkarte",
+      "name": "Digitale Visitenkarte",
+      "category": "marketing",
+      "requires_login_default": true,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "qr-code",
+      "slug": "qr-code-generator",
+      "name": "QR-Code-Generator",
+      "category": "marketing",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "utm-builder",
+      "slug": "utm-link-generator",
+      "name": "UTM-Generator",
+      "category": "marketing",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "businesscard-designer",
+      "slug": "visitenkarten-designer",
+      "name": "Visitenkarten-Designer",
+      "category": "marketing",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "image-check",
+      "slug": "bild-auf-bearbeitung-pruefen",
+      "name": "Bild auf Bearbeitung prüfen",
+      "category": "media",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "image-compress",
+      "slug": "bild-komprimieren",
+      "name": "Bild komprimieren",
+      "category": "media",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    },
+    {
+      "id": "bilder-zu-pdf",
+      "slug": "bilder-zu-pdf",
+      "name": "Bilder zu PDF",
+      "category": "media",
+      "requires_login_default": false,
+      "premium_default": true,
+      "price_cents_default": 500
+    },
+    {
+      "id": "pdf-komprimieren",
+      "slug": "pdf-komprimieren",
+      "name": "PDF komprimieren",
+      "category": "media",
+      "requires_login_default": false,
+      "premium_default": true,
+      "price_cents_default": 500
+    },
+    {
+      "id": "pdf-zu-bildern",
+      "slug": "pdf-zu-bildern",
+      "name": "PDF zu Bildern",
+      "category": "media",
+      "requires_login_default": false,
+      "premium_default": true,
+      "price_cents_default": 500
+    },
+    {
+      "id": "pdf-wasserzeichen",
+      "slug": "pdf-wasserzeichen",
+      "name": "PDF-Wasserzeichen",
+      "category": "media",
+      "requires_login_default": false,
+      "premium_default": true,
+      "price_cents_default": 500
+    },
+    {
+      "id": "pdf-tools",
+      "slug": "pdf-werkzeuge",
+      "name": "PDF-Werkzeuge",
+      "category": "media",
+      "requires_login_default": false,
+      "premium_default": true,
+      "price_cents_default": 500
+    },
+    {
+      "id": "password-generator",
+      "slug": "passwort-generator",
+      "name": "Passwort-Generator",
+      "category": "security",
+      "requires_login_default": false,
+      "premium_default": false,
+      "price_cents_default": 0
+    }
+  ]
+}

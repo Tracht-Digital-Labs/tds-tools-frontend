@@ -1,11 +1,11 @@
 import type { ToolGuideSet } from "~/lib/guides";
 
 const guide: ToolGuideSet = {
-  updatedAt: "2026-12-26",
+  updatedAt: "2026-12-30",
   de: {
     intro: [
       "Arbeitszeiten müssen aufgezeichnet werden, und in vielen kleinen Betrieben passiert das bis heute auf einem Zettel im Fahrzeug oder in einer Tabelle, die jeden Monat neu zusammenkopiert wird. Beides funktioniert, solange niemand nachfragt und beides ist mühsam in genau dem Moment, in dem jemand nachfragt.",
-      "Dieses Werkzeug erzeugt einen Stundenzettel für einen ganzen Monat als PDF, auch Stundennachweis oder Arbeitszeitnachweis genannt. Beginn, Ende und Pause eintragen, Tagesstunden und Monatssumme werden gerechnet, und heraus kommt ein Blatt zum Ausdrucken und Unterschreiben, mit Namen, Betrieb, Monat und je einem Feld für beide Unterschriften.",
+      "Dieses Werkzeug ist eine Stundenzettel-Vorlage zum Ausfüllen am Bildschirm: Es erzeugt das Blatt für einen ganzen Monat als PDF, auch Stundennachweis oder Arbeitszeitnachweis genannt. Beginn, Ende und Pause eintragen, Tagesstunden und Monatssumme werden gerechnet, und heraus kommt ein Blatt zum Ausdrucken und Unterschreiben, mit Namen, Betrieb, Monat und je einem Feld für beide Unterschriften.",
       "Damit das Ausfüllen nicht dreißigmal dasselbe ist, gibt es eine Vorbelegung: Die üblichen Zeiten einmal angeben, für alle Werktage übernehmen und danach nur noch die Ausnahmen ändern. Wochenenden bleiben leer, sind aber vorhanden, ein Samstagseinsatz muss schließlich irgendwo hin.",
     ],
     useCases: [
@@ -52,6 +52,14 @@ const guide: ToolGuideSet = {
       "Alle Eingaben bleiben im Browser, und das PDF entsteht ebenfalls dort; weder Namen noch Arbeitszeiten werden übertragen oder gespeichert. Arbeitszeitdaten sind Personaldaten, und ein Werkzeug, das sie zur Verarbeitung an einen Server schickt, wäre für diesen Zweck die falsche Wahl.",
     faq: [
       {
+        q: "Für welche Monate gibt es den Stundenzettel?",
+        a: "Für jeden. Nach der Wahl des Monats, etwa Dezember 2026 oder Januar 2027, bekommt die Tabelle die richtige Zahl an Tagen mit dem passenden Wochentag. Eine eigene Vorlage je Monat ist nicht nötig. Feiertage werden nicht gekennzeichnet, sie lassen sich in der Bemerkung vermerken.",
+      },
+      {
+        q: "Gibt es die Vorlage auch für Excel oder Word?",
+        a: "Nein, das Ergebnis ist ein PDF. Gerechnet wird direkt auf der Seite, Formeln in einer Tabelle braucht es dafür nicht. Wer die Zeiten später in Excel weiterverarbeiten will, ist mit einer Tabelle besser bedient.",
+      },
+      {
         q: "Ersetzt das Blatt eine Zeiterfassung?",
         a: "Es ist ein Nachweis, kein System: Es hält fest, was eingetragen wurde, und liefert eine unterschreibbare Fassung davon. Für laufende Erfassung mit Projektbezug ist eine richtige Zeiterfassung der bessere Weg.",
       },
@@ -73,7 +81,7 @@ const guide: ToolGuideSet = {
   en: {
     intro: [
       "Working time has to be recorded, and in plenty of small businesses that still happens on a note in the van or in a spreadsheet copied together afresh each month. Both work as long as nobody asks, and both are painful at exactly the moment somebody does.",
-      "This tool produces a record of working time for a whole month as a PDF. You enter the start, the end and the break, the daily hours and the monthly total are worked out, and out comes a sheet to print and sign, with the name, the employer, the month and a field for each of the two signatures.",
+      "This tool is a timesheet template you fill in on screen: it produces a record of working time for a whole month as a PDF. You enter the start, the end and the break, the daily hours and the monthly total are worked out, and out comes a sheet to print and sign, with the name, the employer, the month and a field for each of the two signatures.",
       "So that filling it in is not the same thing thirty times over, there is a prefill: you state the usual times once, apply them to every weekday, and then change only the exceptions. Weekends stay empty but are present, a Saturday call-out has to go somewhere after all.",
     ],
     useCases: [
@@ -119,6 +127,14 @@ const guide: ToolGuideSet = {
     privacy:
       "Every entry stays in your browser and the PDF is produced there too; neither names nor working times are transmitted or stored. Working-time data is personnel data, and a tool that sent it to a server for processing would be the wrong choice for this job.",
     faq: [
+      {
+        q: "Which months does the timesheet cover?",
+        a: "Any month. Once a month is chosen, such as December 2026 or January 2027, the table gets the right number of days with the matching weekdays, so there is no need for a separate template each month. Public holidays are not marked, but they can go in the note column.",
+      },
+      {
+        q: "Is there a version for Excel or Word?",
+        a: "No, the result is a PDF. The totals are worked out on the page itself, so no spreadsheet formulas are needed. If the hours are to be processed further in Excel, a spreadsheet is the better choice.",
+      },
       {
         q: "Does this replace a time-tracking system?",
         a: "It is a record, not a system: it holds what was entered and produces a signable version of it. For ongoing tracking tied to projects, proper time tracking is the better route.",

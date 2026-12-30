@@ -1,7 +1,7 @@
 import type { ToolGuideSet } from "~/lib/guides";
 
 const guide: ToolGuideSet = {
-  updatedAt: "2026-10-21",
+  updatedAt: "2026-12-30",
   de: {
     intro: [
       "Ein QR-Code ist nichts weiter als eine Adresse in Bildform. Wer ihn mit der Handykamera erfasst, landet direkt auf einer Website, im WLAN eines Betriebs oder mit dessen Kontaktdaten im Adressbuch, ohne dass jemand etwas abtippen muss. Genau da liegt der praktische Nutzen: Jede Ziffer, die ein Kunde selbst eingeben soll, ist eine Gelegenheit, sich zu vertippen und aufzugeben.",
@@ -58,6 +58,10 @@ const guide: ToolGuideSet = {
       {
         q: "Läuft der QR-Code irgendwann ab?",
         a: "Nein. Der Code enthält das Ziel direkt und ist nicht an einen Dienst gebunden, der ihn auflösen müsste. Er funktioniert, solange die Zieladresse erreichbar ist. Genau deshalb lässt sich das Ziel aber auch nicht nachträglich ändern.",
+      },
+      {
+        q: "Wie entsteht ein QR-Code für das WLAN?",
+        a: "„WLAN“ als Typ wählen, den Netzwerknamen genau wie im Router eintragen, dazu Verschlüsselung und Passwort. Beim Scannen mit der Kamera-App bieten aktuelle iPhones und Android-Geräte an, sich zu verbinden. Ändert sich das Passwort, braucht es einen neuen Code.",
       },
       {
         q: "PNG oder SVG, was soll ich nehmen?",
@@ -134,6 +138,10 @@ const guide: ToolGuideSet = {
       {
         q: "Does the QR code expire?",
         a: "No. The code contains its destination directly and is not tied to a service that has to resolve it. It works for as long as the destination is reachable. That is also precisely why the destination cannot be changed afterwards.",
+      },
+      {
+        q: "How do I create a QR code for Wi-Fi?",
+        a: "Choose Wi-Fi as the type, enter the network name exactly as it is set in the router, then the encryption and the password. When the code is scanned with the camera app, current iPhones and Android devices offer to connect. If the password changes, a new code is needed.",
       },
       {
         q: "PNG or SVG, which should I use?",

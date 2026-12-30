@@ -1,7 +1,7 @@
 import type { ToolGuideSet } from "~/lib/guides";
 
 const guide: ToolGuideSet = {
-  updatedAt: "2026-12-26",
+  updatedAt: "2026-12-30",
   de: {
     intro: [
       "Etikettenbogen sind billig, das Beschriften ist es nicht. Wer einmal versucht hat, dreißig Adressen in einer Textverarbeitung so auf ein Raster zu bringen, dass sie nach dem Druck auch auf den Aufklebern landen, kennt das Ergebnis: zwei verschwendete Bogen und eine Tabelle, die beim nächsten Mal niemand mehr wiederfindet.",
@@ -58,6 +58,14 @@ const guide: ToolGuideSet = {
       {
         q: "Wie entsteht ein Bogen mit immer derselben Absenderadresse?",
         a: "Die eigene Adresse einmal einfügen und „Dasselbe Etikett auf allen Feldern“ einschalten. Das PDF enthält sie dann auf jedem Feld des Bogens, beim Raster 70 × 37 mm also 24 Mal.",
+      },
+      {
+        q: "Lassen sich Adressen aus Excel oder Word übernehmen?",
+        a: "Ja, als kopierter Text, nicht als Datei. Jede Adresse steht dabei in eigenen Zeilen, und eine Leerzeile trennt sie von der nächsten. Eine Excel-Liste mit einer Adresse je Tabellenzeile muss vorher in diese Form gebracht werden.",
+      },
+      {
+        q: "Ist das ein Versandaufkleber mit Porto für DHL oder Post?",
+        a: "Nein. Das PDF enthält nur die Anschrift, kein Porto und keine Sendungsnummer. Eine Paketmarke kommt vom Versanddienst selbst; der Adressaufkleber ersetzt das Beschriften von Hand.",
       },
       {
         q: "Mein Etikettenbogen steht nicht in der Liste, was nun?",
@@ -127,6 +135,14 @@ const guide: ToolGuideSet = {
     privacy:
       "The sheet is produced entirely in your browser; the pasted addresses are neither transmitted nor stored. With a recipient list that is not a formality but the difference between an internal working file and a customer list that has ended up on somebody else's server.",
     faq: [
+      {
+        q: "Can addresses be copied from Excel or Word?",
+        a: "Yes, as copied text, not as a file. Each address goes on its own lines, with a blank line before the next one. An Excel list with one address per row has to be brought into that shape first.",
+      },
+      {
+        q: "Is this a shipping label with postage?",
+        a: "No. The PDF holds only the address, without postage or a tracking number. A parcel label comes from the carrier itself; the address label replaces writing by hand.",
+      },
       {
         q: "Which label sheets fit?",
         a: "Five A4 grids are built in: 24 labels of 70 × 37 mm (Avery 3475), 21 of 63.5 × 38.1 mm (Avery L7160), 14 of 99.1 × 38.1 mm (Avery L7163), 10 of 105 × 57 mm (Avery 3483) and 40 of 52.5 × 29.7 mm (Avery 3474). Sheets from other makers with the same measurements fit as well.",
